@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portofolio Digital Franda Teungku Mandella — Cyber Security Analyst (CEH v13) & Mahasiswa S1 Sistem Informasi." />
+  <title>Franda Teungku Mandella | Cyber Security Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#beranda" class="logo">&lt;<span>Franda</span>/&gt;</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#proyek">Proyek</a></li>
+        <li><a href="#sertifikasi">Sertifikasi</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== BERANDA / HERO ===== -->
+  <header class="hero" id="beranda">
+    <div class="container hero-content">
+      <img
+        src="assets/foto-profil.jpg"
+        alt="Foto Profil Franda Teungku Mandella"
+        class="foto-profil"
+        onerror="this.onerror=null;this.src='https://placehold.co/400x400/111827/38bdf8?text=FTM';"
+      />
+      <div class="status-badge">
+        <span class="dot"></span> Cyber Security Analyst • CEH v13 • S1 Sistem Informasi
+      </div>
+      <h1>Halo, saya <span>Franda Teungku Mandella</span></h1>
+      <p class="tagline">
+        Praktisi keamanan siber di Telkomsigma &amp; Mahasiswa S1 Sistem Informasi Universitas Pamulang.
+        Berfokus pada pemantauan SOC real-time, deteksi ancaman berbasis MITRE ATT&amp;CK, investigasi insiden,
+        serta tata kelola proyek keamanan siber.
+      </p>
+      <div class="hero-actions">
+        <a href="#proyek" class="btn btn-primary">Lihat Studi Kasus</a>
+        <a href="#sertifikasi" class="btn btn-outline">Lihat Sertifikasi</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== TENTANG SAYA ===== -->
+  <section id="tentang" class="section">
+    <div class="container">
+      <h2 class="section-title">Tentang Saya</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Saya <strong>Franda Teungku Mandella</strong>, profesional keamanan siber sekaligus mahasiswa
+            <strong>S1 Sistem Informasi di Universitas Pamulang</strong>. Karier saya berkembang secara
+            bertahap dari operasional jaringan di <em>Network Operations Center (NOC)</em>, penyusunan
+            laporan teknis dan kepemimpinan tim SOC, pengelolaan siklus proyek <em>penetration testing</em>,
+            hingga operasi infrastruktur, cloud, dan keamanan siber di
+            <strong>PT Sigma Cipta Caraka (Telkomsigma)</strong>.
+          </p>
+          <p>
+            Saya menggabungkan ketajaman analisis teknis (SIEM, Sysmon, simulasi ancaman) dengan komunikasi
+            lintas tim dan manajemen risiko agar perlindungan sistem berjalan terukur dan tepat sasaran.
+          </p>
+        </div>
+
+        <div class="skills-box">
+          <h3>Keahlian Utama</h3>
+          <ul class="skills-list">
+            <li>SIEM Monitoring &amp; Analysis</li>
+            <li>Incident Response (SOC)</li>
+            <li>MITRE ATT&amp;CK &amp; Atomic Red Team</li>
+            <li>Sysmon &amp; Log Forensics</li>
+            <li>Vulnerability &amp; Patch Management</li>
+            <li>Pentest Project Management &amp; QA</li>
+            <li>Network Operations (NOC / RCA)</li>
+            <li>Technical Security Reporting</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Ringkasan Pengalaman -->
+      <div class="experience-strip">
+        <div class="exp-item">
+          <span class="exp-year">Jan 2026 – Sekarang</span>
+          <h4>PT Sigma Cipta Caraka (Telkomsigma)</h4>
+          <p>Associate Operation Team Infrastructure, Cloud &amp; Cyber Security (eks Junior Cyber Security Analyst)</p>
+        </div>
+        <div class="exp-item">
+          <span class="exp-year">Jul 2025 – Jan 2026</span>
+          <h4>PT Cywa Informatika Algoritma</h4>
+          <p>Project Manager — Pengelolaan siklus hidup proyek penetration testing &amp; QA laporan teknis</p>
+        </div>
+        <div class="exp-item">
+          <span class="exp-year">Nov 2023 – Jul 2025</span>
+          <h4>PT Cynnex Integrasi Solusi</h4>
+          <p>SOC L1 Lead / Security Engineer &amp; Technical Report Security Analyst</p>
+        </div>
+        <div class="exp-item">
+          <span class="exp-year">Nov 2022 – Nov 2023</span>
+          <h4>PT Victory Network Indonesia</h4>
+          <p>Network Operations Center (NOC) — Monitoring jaringan, RCA &amp; penyusunan laporan RFO</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROYEK & STUDI KASUS ===== -->
+  <section id="proyek" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Proyek, Publikasi &amp; Studi Kasus</h2>
+      <p class="section-subtitle">
+        Tiga dokumentasi pilihan yang merepresentasikan simulasi deteksi Blue Team, etika pelaporan kerentanan,
+        dan manajemen proyek keamanan siber.
+      </p>
+
+      <div class="grid-proyek">
+
+        <!-- Proyek 1: Medium T1082 -->
+        <article class="card">
+          <div class="card-media">
+            <img
+              src="assets/proyek1-t1082.png"
+              alt="Simulasi Deteksi MITRE ATT&CK T1082 di Medium"
+              class="zoomable"
+              data-caption="Publikasi Medium: T1082 — System Information Discovery (Atomic Red Team & Sysmon Event ID 1)"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x480/0f172a/38bdf8?text=MITRE+ATT%26CK+T1082+%7C+Atomic+Red+Team';"
+            />
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Publikasi Medium • Blue Team</span>
+            <h3>T1082 — System Information Discovery</h3>
+            <p>
+              Artikel teknis di publikasi Medium <em>PT. Cynnex Integrasi Solusi</em> (16 Juli 2025) yang
+              mendokumentasikan simulasi teknik <em>Living off the Land</em> menggunakan
+              <code>Invoke-AtomicTest T1082</code> (<code>systeminfo</code> &amp; query registry disk)
+              serta validasi jejak forensiknya pada <strong>Sysmon Event ID 1 (Process Create)</strong>.
+            </p>
+            <p class="tools"><strong>Alat:</strong> Atomic Red Team, MITRE ATT&amp;CK, PowerShell, Sysmon, Medium</p>
+            <div class="refleksi">
+              <strong>Refleksi:</strong> Menjalankan simulasi langsung membuat saya melihat secara nyata
+              keterkaitan proses induk (<code>powershell.exe</code>) dengan eksekusi <code>cmd.exe</code> di
+              Event Viewer. Tantangannya adalah membedakan perintah administrasi sah dengan aktivitas
+              pengintaian penyerang agar aturan deteksi minim <em>false positive</em>.
+            </div>
+            <a
+              href="https://medium.com/cynnex/t1082-system-information-discovery-906976e75338"
+              class="btn-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Baca Artikel di Medium &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Proyek 2: Responsible Disclosure CSIRT Jabar -->
+        <article class="card">
+          <div class="card-media">
+            <img
+              src="assets/sertifikat-csirt.jpg"
+              alt="Sertifikat Apresiasi Diskominfo Jawa Barat / JabarProv-CSIRT"
+              class="zoomable"
+              data-caption="Sertifikat Apresiasi Diskominfo Provinsi Jawa Barat — No. 6551/KOM.03.05/DISKOMINFO (23 Desember 2025)"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x480/0f172a/10b981?text=Sertifikat+JabarProv-CSIRT';"
+            />
+            <span class="zoom-hint">Klik untuk perbesar</span>
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Responsible Disclosure • CSIRT</span>
+            <h3>Apresiasi Pelaporan Kerentanan — Diskominfo Jabar</h3>
+            <p>
+              Menemukan dan melaporkan celah kerentanan aplikasi pada subdomain
+              <code>jabarprov.go.id</code> secara bertanggung jawab pada periode Oktober–Desember 2025.
+              Menerima <strong>Sertifikat Apresiasi resmi</strong> dari Kepala Diskominfo Provinsi Jawa Barat
+              (No. <code>6551/KOM.03.05/DISKOMINFO</code>, 23 Desember 2025, tersertifikasi BSrE BSSN).
+            </p>
+            <p class="tools"><strong>Fokus:</strong> Web Security Analysis, PoC Documentation, Responsible Disclosure</p>
+            <div class="refleksi">
+              <strong>Refleksi:</strong> Pengalaman ini menegaskan bahwa riset kerentanan yang baik tidak
+              berhenti saat celah ditemukan, melainkan bagaimana menyusun bukti validasi (PoC) yang aman
+              tanpa mengganggu layanan publik serta menjaga komunikasi konstruktif bersama tim CSIRT hingga
+              remediasi tuntas.
+            </div>
+            <a
+              href="https://www.linkedin.com/in/franda-teungku-mandella/"
+              class="btn-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Lihat Dokumentasi di LinkedIn &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Proyek 3: Pentest PM & QA -->
+        <article class="card">
+          <div class="card-media">
+            <img
+              src="assets/proyek3-pentest-qa.png"
+              alt="Alur Kerja End-to-End Pentest Project Management dan QA"
+              class="zoomable"
+              data-caption="Alur Kerja End-to-End Pentest Project Management & Technical Report QA"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x480/0f172a/a78bfa?text=Pentest+PM+%26+Report+QA';"
+            />
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Governance &amp; QA</span>
+            <h3>End-to-End Pentest Project Management &amp; QA</h3>
+            <p>
+              Mengelola siklus penuh proyek <em>penetration testing</em> mulai dari penyusunan ruang lingkup
+              dan mitigasi risiko jadwal hingga <em>Quality Assurance (QA)</em> laporan teknis untuk
+              memvalidasi korelasi <em>evidence</em>, tingkat risiko kerentanan, serta rekomendasi mitigasi
+              sesuai SLA klien.
+            </p>
+            <p class="tools"><strong>Fokus:</strong> Vulnerability Management, QA Checklist, Risk Scoring, SLA Delivery</p>
+            <div class="refleksi">
+              <strong>Refleksi:</strong> Kendala tersering saat memimpin proyek teknis adalah menjembatani
+              bukti mentah dari pentester agar mudah dipahami sisi manajemen klien. Dengan checklist QA
+              berlapis, kualitas laporan lebih konsisten dan serah terima proyek dapat selesai tepat waktu.
+            </div>
+            <a href="#kontak" class="btn-link">
+              Diskusi Studi Kasus &rarr;
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERTIFIKASI & KREDENSIAL ===== -->
+  <section id="sertifikasi" class="section">
+    <div class="container">
+      <h2 class="section-title">Sertifikasi &amp; Kredensial</h2>
+      <p class="section-subtitle">
+        Sertifikasi profesional dan apresiasi resmi yang memvalidasi kompetensi operasional dan analisis keamanan siber.
+        Klik gambar sertifikat untuk melihat ukuran penuh.
+      </p>
+
+      <!-- Sorotan Sertifikat Bergambar -->
+      <div class="cert-showcase">
+        <div class="cert-feature-card">
+          <div class="cert-img-wrap">
+            <img
+              src="assets/sertifikat-ceh.jpg"
+              alt="Sertifikat EC-Council Certified Ethical Hacker (CEH)"
+              class="zoomable"
+              data-caption="EC-Council Certified Ethical Hacker (CEH) — Cert No: ECC0281459736 | Issued: 08 May 2026"
+              onerror="this.onerror=null;this.src='https://placehold.co/650x498/0f172a/f59e0b?text=EC-Council+CEH+v13';"
+            />
+            <span class="zoom-hint">Klik untuk perbesar</span>
+          </div>
+          <div class="cert-feature-info">
+            <span class="cert-issuer">EC-Council • ANAB Accredited</span>
+            <h3>Certified Ethical Hacker (CEH) v13</h3>
+            <p>
+              Validasi kompetensi <em>ethical hacking</em>, metodologi <em>penetration testing</em>, dan
+              mitigasi ancaman siber terstruktur.
+            </p>
+            <ul class="cert-meta">
+              <li><strong>No. Sertifikat:</strong> ECC0281459736</li>
+              <li><strong>Terbit:</strong> 08 Mei 2026</li>
+              <li><strong>Pembaruan:</strong> 01 Juni 2027</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cert-feature-card">
+          <div class="cert-img-wrap">
+            <img
+              src="assets/sertifikat-csirt.jpg"
+              alt="Sertifikat Apresiasi Diskominfo Provinsi Jawa Barat"
+              class="zoomable"
+              data-caption="Sertifikat Apresiasi Diskominfo Jabar (JabarProv-CSIRT) — No. 6551/KOM.03.05/DISKOMINFO"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x525/0f172a/10b981?text=Diskominfo+Jabar+CSIRT';"
+            />
+            <span class="zoom-hint">Klik untuk perbesar</span>
+          </div>
+          <div class="cert-feature-info">
+            <span class="cert-issuer">Diskominfo Prov. Jawa Barat • JabarProv-CSIRT</span>
+            <h3>Sertifikat Apresiasi Pelaporan Kerentanan</h3>
+            <p>
+              Apresiasi resmi atas partisipasi menemukan dan melaporkan celah keamanan aplikasi pada
+              subdomain <code>jabarprov.go.id</code>.
+            </p>
+            <ul class="cert-meta">
+              <li><strong>Nomor:</strong> 6551/KOM.03.05/DISKOMINFO</li>
+              <li><strong>Periode:</strong> Oktober – Desember 2025</li>
+              <li><strong>Diterbitkan:</strong> Bandung, 23 Desember 2025 (BSrE BSSN)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sertifikasi & Lab Tambahan -->
+      <div class="cert-grid">
+        <div class="cert-card">
+          <span class="cert-issuer">CyberWarFare Labs</span>
+          <h3>Certified Cyber Security Analyst (C3SA)</h3>
+          <p>Fokus pada analisis insiden keamanan, operasional SOC, dan pertahanan jaringan.</p>
+        </div>
+        <div class="cert-card">
+          <span class="cert-issuer">APIsec University</span>
+          <h3>APISec Certified Practitioner (ACP)</h3>
+          <p>Keamanan API, OWASP API Top 10, autentikasi API, dan pengamanan server layanan.</p>
+        </div>
+        <div class="cert-card">
+          <span class="cert-issuer">Red Team Leaders</span>
+          <h3>Intermediate Malware Analysis</h3>
+          <p>Analisis perilaku malware untuk memperkuat strategi deteksi dan pertahanan siber.</p>
+        </div>
+        <div class="cert-card">
+          <span class="cert-issuer">CyberDefenders</span>
+          <h3>Tusk Infostealer Blue Team Lab</h3>
+          <p>Investigasi artefak forensik dan analisis skenario serangan infostealer pada lingkungan DFIR.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KONTAK ===== -->
+  <section id="kontak" class="section section-alt">
+    <div class="container contact-box">
+      <h2 class="section-title">Kontak &amp; Profil Publik</h2>
+      <p class="contact-desc">
+        Terbuka untuk diskusi seputar operasi SOC, deteksi ancaman, riset kerentanan yang etis, maupun
+        kolaborasi proyek akademik dan profesional.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:franda1722@gmail.com" class="contact-item">
+          <strong>Email</strong>
+          <span>franda1722@gmail.com</span>
+        </a>
+        <a href="https://www.linkedin.com/in/franda-teungku-mandella/" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <strong>LinkedIn</strong>
+          <span>linkedin.com/in/franda-teungku-mandella</span>
+        </a>
+        <a href="https://github.com/franda1722-sketch" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <strong>GitHub</strong>
+          <span>github.com/franda1722-sketch</span>
+        </a>
+        <a href="https://medium.com/cynnex/t1082-system-information-discovery-906976e75338" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <strong>Medium</strong>
+          <span>Artikel T1082 — System Information Discovery</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <p id="footerText">&copy; 2026 Franda Teungku Mandella. Dibuat dengan HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL LIGHTBOX UNTUK ZOOM SERTIFIKAT ===== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Tutup tampilan gambar">&times;</button>
+    <img id="lightboxImg" src="" alt="Pratinjau ukuran penuh" />
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
