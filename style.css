@@ -524,7 +524,7 @@ code {
 
 .contact-links {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
@@ -625,8 +625,13 @@ footer {
 
 /* ===== RESPONSIF MOBILE ===== */
 @media (max-width: 768px) {
-  .menu-toggle {
+.menu-toggle {
     display: block;
+  }
+
+  .contact-links {
+    grid-template-columns: 1fr;
+  }
   }
 
   .nav-links {
