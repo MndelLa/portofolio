@@ -3,39 +3,898 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portofolio Digital Franda Teungku Mandella — Cyber Security Analyst (CEH v13) &amp; Mahasiswa S1 Sistem Informasi." />
+  <meta id="metaDesc" name="description" content="Portofolio Digital Franda Teungku Mandella — Cyber Security Analyst (CEH v13) &amp; Mahasiswa S1 Sistem Informasi." />
   <title>Franda Teungku Mandella | Cyber Security Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
+
+  <!-- Open Graph & Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Franda Teungku Mandella | Cyber Security Portfolio" />
+  <meta property="og:description" content="Cyber Security Analyst (CEH v13) — SOC Operations (QRadar &amp; Wazuh), MITRE ATT&amp;CK Detection, Incident Response, &amp; Pentest Project Management." />
+  <meta property="og:url" content="https://mndella.github.io/portofolio/" />
+  <meta property="og:image" content="https://mndella.github.io/portofolio/foto-profil.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Franda Teungku Mandella | Cyber Security Portfolio" />
+  <meta name="twitter:description" content="Cyber Security Analyst (CEH v13) — SOC Operations, Threat Detection, Incident Response, &amp; Pentest Project Management." />
+  <meta name="twitter:image" content="https://mndella.github.io/portofolio/foto-profil.jpg" />
+
+  <!-- Favicon SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Cpath d='M32 10L50 18v14c0 11.5-7.7 19.8-18 22-10.3-2.2-18-10.5-18-22V18l18-8z' fill='none' stroke='%2338bdf8' stroke-width='4'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='16' fill='%23f1f5f9'%3EF%3C/text%3E%3C/svg%3E" />
+
+  <style>
+    /* ===== VARIABEL & RESET ===== */
+    :root {
+      --bg-main: #0b1120;
+      --bg-alt: #0f172a;
+      --bg-card: #111c33;
+      --border-color: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --emerald: #10b981;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--bg-main);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    code {
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.85em;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .nav-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      user-select: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .nav-status .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #0b1120;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 1.25rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    /* ===== HERO / BERANDA ===== */
+    .hero {
+      padding: 80px 0 70px;
+      text-align: center;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.13), transparent 60%);
+    }
+
+    .hero-content {
+      max-width: 780px;
+    }
+
+    .foto-profil {
+      display: block;
+      width: 158px;
+      height: 158px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 12%;
+      background-color: #ffffff;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.28);
+      margin: 0 auto 20px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #6ee7b7;
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+
+    .status-badge .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--emerald);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .tagline {
+      color: var(--text-secondary);
+      font-size: 1.04rem;
+      margin-bottom: 14px;
+    }
+
+    .hero-meta {
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #0b1120;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      background: var(--bg-card);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ===== SECTION UMUM ===== */
+    .section {
+      padding: 72px 0;
+      scroll-margin-top: 64px;
+    }
+
+    .section-alt {
+      background-color: var(--bg-alt);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      margin-bottom: 12px;
+      border-left: 4px solid var(--accent);
+      padding-left: 14px;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      max-width: 720px;
+    }
+
+    .sub-heading {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    /* ===== TENTANG & KEAHLIAN ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .about-text strong {
+      color: var(--text-primary);
+    }
+
+    .skills-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .skills-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    .skills-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skills-list li {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #7dd3fc;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    /* ===== RINGKASAN PENGALAMAN & PENDIDIKAN ===== */
+    .experience-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .exp-item,
+    .edu-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .exp-year {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .exp-item h4,
+    .edu-item h4 {
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+    }
+
+    .exp-item p,
+    .edu-item p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .education-block {
+      margin-top: 28px;
+    }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    /* ===== PROYEK / KARYA ===== */
+    .grid-proyek {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0b1120;
+      border-bottom: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .zoomable {
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+
+    .zoomable:hover {
+      transform: scale(1.03);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(11, 17, 32, 0.82);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-tag {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--emerald);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .tools {
+      font-size: 0.85rem !important;
+      color: var(--text-primary) !important;
+    }
+
+    .refleksi {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.85);
+      border-left: 3px solid var(--accent);
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .btn-link {
+      font-weight: 600;
+      font-size: 0.9rem;
+      align-self: flex-start;
+      margin-top: auto;
+    }
+
+    .btn-link:hover {
+      color: #7dd3fc;
+    }
+
+    /* ===== SERTIFIKASI SHOWCASE ===== */
+    .cert-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .cert-feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease;
+    }
+
+    .cert-feature-card:hover {
+      border-color: var(--accent);
+    }
+
+    .cert-img-wrap {
+      position: relative;
+      background: #070b14;
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 240px;
+      overflow: hidden;
+    }
+
+    .cert-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .cert-feature-info {
+      padding: 20px;
+    }
+
+    .cert-feature-info h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .cert-feature-info p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .cert-meta {
+      list-style: none;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .cert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cert-issuer {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .cert-card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+    }
+
+    .cert-card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      flex-grow: 1;
+    }
+
+    /* ===== KONTAK & FOOTER ===== */
+    .contact-desc {
+      color: var(--text-secondary);
+      margin: 14px 0 26px;
+      max-width: 620px;
+    }
+
+    .contact-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .contact-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.2s ease;
+    }
+
+    .contact-item strong {
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    .contact-item span,
+    .contact-item a {
+      color: var(--accent);
+      font-size: 0.86rem;
+      word-break: break-word;
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent);
+    }
+
+    .contact-email-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .copy-email-btn {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .copy-email-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    .copy-email-btn.copied {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* ===== LIGHTBOX MODAL ===== */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.92);
+      backdrop-filter: blur(6px);
+      z-index: 999;
+      padding: 24px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 80vh;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox p {
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      text-align: center;
+      max-width: 720px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 26px;
+      background: none;
+      border: none;
+      color: #f8fafc;
+      font-size: 2.2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .lightbox-close:hover {
+      color: var(--accent);
+    }
+
+    /* ===== ANIMASI SCROLL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIF TABLET & MOBILE ===== */
+    @media (max-width: 1024px) {
+      .grid-proyek {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-status {
+        font-size: 0.72rem;
+        padding: 4px 10px;
+      }
+
+      .nav-right {
+        gap: 8px;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #0f172a;
+        border-bottom: 1px solid var(--border-color);
+        flex-direction: column;
+        padding: 16px 20px;
+        gap: 14px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero {
+        padding: 56px 0 48px;
+      }
+
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cert-img-wrap {
+        height: 200px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .nav-container {
+        padding: 12px 14px;
+        gap: 8px;
+      }
+
+      .nav-status {
+        font-size: 0.68rem;
+        padding: 4px 8px;
+      }
+
+      .lang-btn {
+        font-size: 0.72rem;
+        padding: 3px 8px;
+      }
+    }
+  </style>
 </head>
 <body>
-
   <!-- ===== NAVBAR ===== -->
   <nav class="navbar">
     <div class="nav-container">
-      <div class="nav-status" aria-label="Status Ketersediaan">
-        <span class="dot"></span> Available for Collaboration
+      <div class="nav-status" data-i18n-aria="nav.statusAria" aria-label="Status Ketersediaan">
+        <span class="dot"></span>
+        <span data-i18n="nav.status">Available for Collaboration</span>
       </div>
-      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi">☰</button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#beranda">Beranda</a></li>
-        <li><a href="#tentang">Tentang</a></li>
-        <li><a href="#proyek">Proyek</a></li>
-        <li><a href="#sertifikasi">Sertifikasi</a></li>
-        <li><a href="#kontak">Kontak</a></li>
-      </ul>
+
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#beranda" data-i18n="nav.home">Beranda</a></li>
+          <li><a href="#tentang" data-i18n="nav.about">Tentang</a></li>
+          <li><a href="#proyek" data-i18n="nav.projects">Proyek</a></li>
+          <li><a href="#sertifikasi" data-i18n="nav.certs">Sertifikasi</a></li>
+          <li><a href="#kontak" data-i18n="nav.contact">Kontak</a></li>
+        </ul>
+
+        <div class="lang-switch" role="group" aria-label="Pilih Bahasa / Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="menu-toggle" id="menuToggle" data-i18n-aria="menu.aria" aria-label="Buka menu navigasi">☰</button>
+      </div>
     </div>
   </nav>
 
   <!-- ===== BERANDA / HERO ===== -->
   <header class="hero" id="beranda">
     <div class="container hero-content">
-      <img src="foto-profil.jpg" alt="Foto Profil Franda Teungku Mandella" class="foto-profil" onerror="this.onerror=null;this.src='https://placehold.co/400x400/111827/38bdf8?text=FTM';" />
-      <div class="status-badge"><span class="dot"></span> Cyber Security Analyst • CEH v13 • S1 Sistem Informasi</div>
-      <h1>Halo, saya <span>Franda Teungku Mandella</span></h1>
-      <p class="tagline">Cyber Security Analyst di Telkomsigma dan mahasiswa S1 Sistem Informasi Universitas Pamulang. Fokus pada <em>real-time SOC monitoring</em>, <em>threat detection</em> berbasis MITRE ATT&amp;CK, <em>incident response</em>, serta <em>pentest project management</em>.</p>
+      <img
+        src="foto-profil.jpg"
+        alt="Foto Profil Franda Teungku Mandella"
+        class="foto-profil"
+        onerror="this.onerror=null;this.src='https://placehold.co/400x400/111827/38bdf8?text=FTM';"
+      />
+      <div class="status-badge">
+        <span class="dot"></span>
+        <span data-i18n="hero.badge">Cyber Security Analyst • CEH v13 • S1 Sistem Informasi</span>
+      </div>
+      <h1 data-i18n-html="hero.title">Halo, saya <span>Franda Teungku Mandella</span></h1>
+      <p class="tagline" data-i18n-html="hero.tagline">
+        Cyber Security Analyst di Telkomsigma dan mahasiswa S1 Sistem Informasi Universitas Pamulang. Fokus pada <em>real-time SOC monitoring</em>, <em>threat detection</em> berbasis MITRE ATT&amp;CK, <em>incident response</em>, serta <em>pentest project management</em>.
+      </p>
+      <p class="hero-meta" data-i18n="hero.meta">Tangerang Selatan, Banten • WIB (UTC+7) • Open to Remote &amp; Collaboration</p>
       <div class="hero-actions">
-        <a href="#proyek" class="btn btn-primary">Lihat Studi Kasus</a>
-        <a href="#sertifikasi" class="btn btn-outline">Lihat Sertifikasi</a>
+        <a href="#proyek" class="btn btn-primary" data-i18n="hero.btnProjects">Lihat Studi Kasus</a>
+        <a href="#sertifikasi" class="btn btn-outline" data-i18n="hero.btnCerts">Lihat Sertifikasi</a>
+        <a
+          id="downloadCvBtn"
+          href="assets/CV_Franda_ID.pdf?v=2026-12"
+          download="CV_Franda_Teungku_Mandella_ID.pdf"
+          class="btn btn-outline"
+        >Download CV (ID)</a>
       </div>
     </div>
   </header>
@@ -43,24 +902,28 @@
   <!-- ===== TENTANG SAYA ===== -->
   <section id="tentang" class="section">
     <div class="container">
-      <h2 class="section-title">Tentang Saya</h2>
+      <h2 class="section-title" data-i18n="about.title">Tentang Saya</h2>
       <div class="about-grid">
         <div class="about-text">
-          <p>Saya <strong>Franda Teungku Mandella</strong>, Cyber Security Analyst sekaligus mahasiswa <strong>S1 Sistem Informasi di Universitas Pamulang</strong>. Pengalaman saya di industri IT dibangun secara bertahap—mulai dari <em>Network Operations Center (NOC)</em>, <em>technical reporting</em> dan <em>SOC L1 Lead</em>, mengelola proyek <em>penetration testing</em>, hingga menangani operasional <em>infrastructure, cloud,</em> dan <em>cybersecurity</em> di <strong>PT Sigma Cipta Caraka (Telkomsigma)</strong>.</p>
-          <p>Terbiasa bekerja dengan SIEM, <em>log analysis</em>, dan simulasi <em>adversary</em>, sekaligus menjembatani temuan teknis dengan kebutuhan bisnis agar proses remediasi berjalan jelas dan terukur.</p>
+          <p data-i18n-html="about.p1">
+            Saya <strong>Franda Teungku Mandella</strong>, Cyber Security Analyst sekaligus mahasiswa <strong>S1 Sistem Informasi di Universitas Pamulang</strong>. Pengalaman saya di industri IT dibangun secara bertahap—mulai dari <em>Network Operations Center (NOC)</em>, <em>technical reporting</em> dan <em>SOC L1 Lead</em>, mengelola proyek <em>penetration testing</em>, hingga menangani operasional <em>infrastructure, cloud,</em> dan <em>cybersecurity</em> di <strong>PT Sigma Cipta Caraka (Telkomsigma)</strong>.
+          </p>
+          <p data-i18n-html="about.p2">
+            Terbiasa bekerja dengan SIEM (QRadar &amp; Wazuh), <em>log analysis</em>, dan simulasi <em>adversary</em>, sekaligus menjembatani temuan teknis dengan kebutuhan bisnis agar proses remediasi berjalan jelas dan terukur.
+          </p>
         </div>
 
         <div class="skills-box">
-          <h3>Keahlian Utama</h3>
+          <h3 data-i18n="about.skillsTitle">Keahlian Utama</h3>
           <ul class="skills-list">
-            <li>SIEM Monitoring &amp; Analysis</li>
-            <li>Incident Response (SOC)</li>
-            <li>MITRE ATT&amp;CK &amp; Atomic Red Team</li>
-            <li>Sysmon &amp; Log Forensics</li>
-            <li>Vulnerability &amp; Patch Management</li>
-            <li>Pentest Project Management &amp; QA</li>
-            <li>Network Operations (NOC / RCA)</li>
-            <li>Technical Security Reporting</li>
+            <li data-i18n="skill.1">SIEM Monitoring &amp; Analysis (QRadar, Wazuh)</li>
+            <li data-i18n="skill.2">Incident Response (SOC)</li>
+            <li data-i18n="skill.3">MITRE ATT&amp;CK &amp; Atomic Red Team</li>
+            <li data-i18n="skill.4">Sysmon &amp; Log Forensics</li>
+            <li data-i18n="skill.5">Vulnerability &amp; Patch Management</li>
+            <li data-i18n="skill.6">Pentest Project Management &amp; QA</li>
+            <li data-i18n="skill.7">Network Operations (NOC / RCA)</li>
+            <li data-i18n="skill.8">Technical Security Reporting</li>
           </ul>
         </div>
       </div>
@@ -68,24 +931,41 @@
       <!-- Ringkasan Pengalaman -->
       <div class="experience-strip">
         <div class="exp-item">
-          <span class="exp-year">Jan 2026 – Sekarang</span>
+          <span class="exp-year" data-i18n="exp1.year">Jan 2026 – Sekarang</span>
           <h4>PT Sigma Cipta Caraka (Telkomsigma)</h4>
-          <p>Associate Operation Team – Infrastructure, Cloud &amp; Cyber Security (sebelumnya Junior Cyber Security Analyst)</p>
+          <p data-i18n="exp1.desc">Associate Operation Team – Infrastructure, Cloud &amp; Cyber Security (sebelumnya Junior Cyber Security Analyst)</p>
         </div>
         <div class="exp-item">
-          <span class="exp-year">Jul 2025 – Jan 2026</span>
+          <span class="exp-year" data-i18n="exp2.year">Jul 2025 – Jan 2026</span>
           <h4>PT Cywa Informatika Algoritma</h4>
-          <p>Project Manager — End-to-end pentest project management &amp; QA technical report</p>
+          <p data-i18n="exp2.desc">Project Manager — End-to-end pentest project management &amp; QA technical report</p>
         </div>
         <div class="exp-item">
-          <span class="exp-year">Nov 2023 – Jul 2025</span>
+          <span class="exp-year" data-i18n="exp3.year">Nov 2023 – Jul 2025</span>
           <h4>PT Cynnex Integrasi Solusi</h4>
-          <p>SOC L1 Lead / Security Engineer &amp; Technical Report Security Analyst</p>
+          <p data-i18n="exp3.desc">SOC L1 Lead / Security Engineer &amp; Technical Report Security Analyst</p>
         </div>
         <div class="exp-item">
-          <span class="exp-year">Nov 2022 – Nov 2023</span>
+          <span class="exp-year" data-i18n="exp4.year">Nov 2022 – Nov 2023</span>
           <h4>PT Victory Network Indonesia</h4>
-          <p>Network Operations Center (NOC) — Network monitoring, troubleshooting, RCA &amp; RFO reporting</p>
+          <p data-i18n="exp4.desc">Network Operations Center (NOC) — Network monitoring, troubleshooting, RCA &amp; RFO reporting</p>
+        </div>
+      </div>
+
+      <!-- Pendidikan -->
+      <div class="education-block">
+        <h3 class="sub-heading" data-i18n="edu.title">Pendidikan</h3>
+        <div class="edu-grid">
+          <div class="edu-item">
+            <span class="exp-year" data-i18n="edu1.year">Agu 2026 – Sekarang</span>
+            <h4>Universitas Pamulang</h4>
+            <p data-i18n="edu1.major">S1 Sistem Informasi</p>
+          </div>
+          <div class="edu-item">
+            <span class="exp-year" data-i18n="edu2.year">Jul 2019 – Jul 2022</span>
+            <h4>SMKN 1 Patrol</h4>
+            <p data-i18n="edu2.major">Teknik Komputer dan Jaringan</p>
+          </div>
         </div>
       </div>
     </div>
@@ -94,59 +974,92 @@
   <!-- ===== PROYEK & STUDI KASUS ===== -->
   <section id="proyek" class="section section-alt">
     <div class="container">
-      <h2 class="section-title">Proyek, Publikasi &amp; Studi Kasus</h2>
-      <p class="section-subtitle">Tiga dokumentasi pilihan yang mencakup <em>Blue Team detection simulation</em>, <em>responsible disclosure</em>, dan <em>pentest project management</em>.</p>
+      <h2 class="section-title" data-i18n="proj.title">Proyek, Publikasi &amp; Studi Kasus</h2>
+      <p class="section-subtitle" data-i18n-html="proj.subtitle">
+        Tiga dokumentasi pilihan yang mencakup <em>Blue Team detection simulation</em>, <em>responsible disclosure</em>, dan <em>pentest project management</em>.
+      </p>
 
       <div class="grid-proyek">
-
         <!-- Proyek 1: Medium T1082 -->
         <article class="card">
           <div class="card-media">
-            <img src="proyek1-t1082.png" alt="Simulasi Deteksi MITRE ATT&CK T1082 di Medium" class="zoomable" data-caption="Publikasi Medium: T1082 — System Information Discovery (Atomic Red Team & Sysmon Event ID 1)" onerror="this.onerror=null;this.src='https://placehold.co/800x480/0f172a/38bdf8?text=MITRE+ATT%26CK+T1082+%7C+Atomic+Red+Team';" />
-            <span class="zoom-hint">Klik untuk perbesar</span>
+            <img
+              src="proyek1-t1082.png"
+              alt="Simulasi Deteksi MITRE ATT&amp;CK T1082 di Medium"
+              class="zoomable"
+              data-caption-id="Publikasi Medium: T1082 — System Information Discovery (Atomic Red Team &amp; Sysmon Event ID 1)"
+              data-caption-en="Medium Publication: T1082 — System Information Discovery (Atomic Red Team &amp; Sysmon Event ID 1)"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x480/0f172a/38bdf8?text=MITRE+ATT%26CK+T1082+%7C+Atomic+Red+Team';"
+            />
+            <span class="zoom-hint" data-i18n="proj.zoomHint">Klik untuk perbesar</span>
           </div>
           <div class="card-body">
-            <span class="card-tag">Publikasi Medium • Blue Team</span>
+            <span class="card-tag" data-i18n="proj1.tag">Publikasi Medium • Blue Team</span>
             <h3>T1082 — System Information Discovery</h3>
-            <p>Artikel teknis di publikasi Medium <em>PT. Cynnex Integrasi Solusi</em> (16 Juli 2025) yang membahas simulasi teknik <em>Living off the Land</em> menggunakan <code>Invoke-AtomicTest T1082</code> (<code>systeminfo</code> &amp; <em>registry query</em>) serta verifikasi <em>telemetry log</em>-nya pada <strong>Sysmon Event ID 1 (Process Create)</strong>.</p>
-            <p class="tools"><strong>Tools:</strong> Atomic Red Team, MITRE ATT&amp;CK, PowerShell, Sysmon, Medium</p>
-            <div class="refleksi"><strong>Refleksi:</strong> Menjalankan simulasi secara langsung memperlihatkan alur <em>parent-child process</em> antara <code>powershell.exe</code> dan <code>cmd.exe</code> di Event Viewer. Tantangan utamanya adalah membedakan perintah <em>legitimate</em> milik <em>sysadmin</em> dengan aktivitas <em>reconnaissance</em> agar <em>detection rule</em> tetap akurat dan minim <em>false positive</em>.</div>
-            <a href="https://medium.com/cynnex/t1082-system-information-discovery-906976e75338" class="btn-link" target="_blank" rel="noopener noreferrer">Baca Artikel di Medium &rarr;</a>
+            <p data-i18n-html="proj1.desc">
+              Artikel teknis di publikasi Medium <em>PT. Cynnex Integrasi Solusi</em> (16 Juli 2025) yang membahas simulasi teknik <em>Living off the Land</em> menggunakan <code>Invoke-AtomicTest T1082</code> (<code>systeminfo</code> &amp; <em>registry query</em>) serta verifikasi <em>telemetry log</em>-nya pada <strong>Sysmon Event ID 1 (Process Create)</strong>.
+            </p>
+            <p class="tools" data-i18n-html="proj1.tools"><strong>Tools:</strong> Atomic Red Team, MITRE ATT&amp;CK, PowerShell, Sysmon, Medium</p>
+            <div class="refleksi" data-i18n-html="proj1.refl">
+              <strong>Refleksi:</strong> Menjalankan simulasi secara langsung memperlihatkan alur <em>parent-child process</em> antara <code>powershell.exe</code> dan <code>cmd.exe</code> di Event Viewer. Tantangan utamanya adalah membedakan perintah <em>legitimate</em> milik <em>sysadmin</em> dengan aktivitas <em>reconnaissance</em> agar <em>detection rule</em> tetap akurat dan minim <em>false positive</em>.
+            </div>
+            <a href="https://medium.com/cynnex/t1082-system-information-discovery-906976e75338" class="btn-link" target="_blank" rel="noopener noreferrer" data-i18n="proj1.cta">Baca Artikel di Medium →</a>
           </div>
         </article>
 
         <!-- Proyek 2: Responsible Disclosure CSIRT Jabar -->
         <article class="card">
           <div class="card-media">
-            <img src="sertifikat-csirt.jpg" alt="Sertifikat Apresiasi Diskominfo Jawa Barat / JabarProv-CSIRT" class="zoomable" data-caption="Sertifikat Apresiasi Diskominfo Provinsi Jawa Barat — No. 6551/KOM.03.05/DISKOMINFO (23 Desember 2025)" onerror="this.onerror=null;this.src='https://placehold.co/800x480/0f172a/10b981?text=Sertifikat+JabarProv-CSIRT';" />
-            <span class="zoom-hint">Klik untuk perbesar</span>
+            <img
+              src="sertifikat-csirt.jpg"
+              alt="Sertifikat Apresiasi Diskominfo Jawa Barat / JabarProv-CSIRT"
+              class="zoomable"
+              data-caption-id="Sertifikat Apresiasi Diskominfo Provinsi Jawa Barat — No. 6551/KOM.03.05/DISKOMINFO (23 Desember 2025)"
+              data-caption-en="Certificate of Appreciation, Diskominfo West Java Province — No. 6551/KOM.03.05/DISKOMINFO (23 December 2025)"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x480/0f172a/10b981?text=Sertifikat+JabarProv-CSIRT';"
+            />
+            <span class="zoom-hint" data-i18n="proj.zoomHint">Klik untuk perbesar</span>
           </div>
           <div class="card-body">
-            <span class="card-tag">Responsible Disclosure • CSIRT</span>
-            <h3>Responsible Disclosure — Diskominfo Jabar</h3>
-            <p>Menemukan dan melaporkan <em>vulnerability</em> pada subdomain <code>jabarprov.go.id</code> melalui jalur <em>responsible disclosure</em> pada periode Oktober–Desember 2025. Atas kontribusi tersebut, saya menerima <strong>Sertifikat Apresiasi</strong> resmi dari Kepala Diskominfo Provinsi Jawa Barat (No. <code>6551/KOM.03.05/DISKOMINFO</code>, 23 Desember 2025, tersertifikasi BSrE BSSN).</p>
-            <p class="tools"><strong>Fokus:</strong> Web Vulnerability Assessment, PoC Validation, Responsible Disclosure</p>
-            <div class="refleksi"><strong>Refleksi:</strong> Dalam <em>vulnerability research</em>, menemukan <em>vulnerability</em> hanyalah langkah awal. Tantangan sebenarnya adalah menyusun <em>Proof of Concept (PoC)</em> yang <em>non-intrusive</em> agar tidak mengganggu layanan publik, serta berkoordinasi secara konstruktif dengan tim CSIRT hingga proses <em>patching</em> selesai.</div>
-            <a href="https://www.linkedin.com/in/franda-teungku-mandella/recent-activity/all/" class="btn-link" target="_blank" rel="noopener noreferrer">Lihat Dokumentasi di LinkedIn &rarr;</a>
+            <span class="card-tag" data-i18n="proj2.tag">Responsible Disclosure • CSIRT</span>
+            <h3 data-i18n="proj2.title">Responsible Disclosure — Diskominfo Jabar</h3>
+            <p data-i18n-html="proj2.desc">
+              Menemukan dan melaporkan <em>vulnerability</em> pada subdomain <code>jabarprov.go.id</code> melalui jalur <em>responsible disclosure</em> pada periode Oktober–Desember 2025. Atas kontribusi tersebut, saya menerima <strong>Sertifikat Apresiasi</strong> resmi dari Kepala Diskominfo Provinsi Jawa Barat (No. <code>6551/KOM.03.05/DISKOMINFO</code>, 23 Desember 2025, tersertifikasi BSrE BSSN).
+            </p>
+            <p class="tools" data-i18n-html="proj2.tools"><strong>Fokus:</strong> Web Vulnerability Assessment, PoC Validation, Responsible Disclosure</p>
+            <div class="refleksi" data-i18n-html="proj2.refl">
+              <strong>Refleksi:</strong> Dalam <em>vulnerability research</em>, menemukan <em>vulnerability</em> hanyalah langkah awal. Tantangan sebenarnya adalah menyusun <em>Proof of Concept (PoC)</em> yang <em>non-intrusive</em> agar tidak mengganggu layanan publik, serta berkoordinasi secara konstruktif dengan tim CSIRT hingga proses <em>patching</em> selesai.
+            </div>
+            <a href="https://www.linkedin.com/in/franda-teungku-mandella/recent-activity/all/" class="btn-link" target="_blank" rel="noopener noreferrer" data-i18n="proj2.cta">Lihat Dokumentasi di LinkedIn →</a>
           </div>
         </article>
 
         <!-- Proyek 3: Pentest PM & QA -->
         <article class="card">
           <div class="card-media">
-            <img src="proyek3-pentest-qa.png" alt="Alur Kerja End-to-End Pentest Project Management dan QA" class="zoomable" data-caption="Alur Kerja End-to-End Pentest Project Management & Technical Report QA (Scoping → Execution → QA → Handover)" onerror="this.onerror=null;this.src='https://placehold.co/800x480/0f172a/a78bfa?text=Scoping+%E2%86%92+Execution+%E2%86%92+QA+%E2%86%92+Handover';" />
-            <span class="zoom-hint">Klik untuk perbesar</span>
+            <img
+              src="proyek3-pentest-qa.png"
+              alt="Alur Kerja End-to-End Pentest Project Management dan QA"
+              class="zoomable"
+              data-caption-id="Alur Kerja End-to-End Pentest Project Management &amp; Technical Report QA (Scoping → Execution → QA → Handover)"
+              data-caption-en="End-to-End Pentest Project Management &amp; Technical Report QA Workflow (Scoping → Execution → QA → Handover)"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x480/0f172a/a78bfa?text=Scoping+%E2%86%92+Execution+%E2%86%92+QA+%E2%86%92+Handover';"
+            />
+            <span class="zoom-hint" data-i18n="proj.zoomHint">Klik untuk perbesar</span>
           </div>
           <div class="card-body">
-            <span class="card-tag">Governance &amp; QA</span>
+            <span class="card-tag" data-i18n="proj3.tag">Governance &amp; QA</span>
             <h3>End-to-End Pentest Project Management &amp; QA</h3>
-            <p>Mengelola <em>end-to-end lifecycle</em> proyek <em>penetration testing</em>, mulai dari <em>scoping</em>, pengaturan <em>timeline</em> dan mitigasi risiko, hingga <em>Quality Assurance (QA)</em> laporan teknis—memastikan korelasi <em>raw evidence</em>, penilaian <em>severity</em>, serta rekomendasi remediasi sesuai SLA klien.</p>
-            <p class="tools"><strong>Fokus:</strong> Pentest Project Management, Technical QA, Risk Scoring, SLA Delivery</p>
-            <div class="refleksi"><strong>Refleksi:</strong> Tantangan terbesar saat menangani laporan <em>pentest</em> adalah menerjemahkan temuan teknis yang kompleks menjadi rekomendasi remediasi yang mudah dipahami sisi manajemen klien. Penerapan <em>QA checklist</em> berlapis membantu menjaga akurasi laporan dan ketepatan waktu <em>handover</em>.</div>
-            <a href="#kontak" class="btn-link">Diskusi Studi Kasus &amp; QA &rarr;</a>
+            <p data-i18n-html="proj3.desc">
+              Mengelola <em>end-to-end lifecycle</em> proyek <em>penetration testing</em>, mulai dari <em>scoping</em>, pengaturan <em>timeline</em> dan mitigasi risiko, hingga <em>Quality Assurance (QA)</em> laporan teknis—memastikan korelasi <em>raw evidence</em>, penilaian <em>severity</em>, serta rekomendasi remediasi sesuai SLA klien.
+            </p>
+            <p class="tools" data-i18n-html="proj3.tools"><strong>Fokus:</strong> Pentest Project Management, Technical QA, Risk Scoring, SLA Delivery</p>
+            <div class="refleksi" data-i18n-html="proj3.refl">
+              <strong>Refleksi:</strong> Tantangan terbesar saat menangani laporan <em>pentest</em> adalah menerjemahkan temuan teknis yang kompleks menjadi rekomendasi remediasi yang mudah dipahami sisi manajemen klien. Penerapan <em>QA checklist</em> berlapis membantu menjaga akurasi laporan dan ketepatan waktu <em>handover</em>.
+            </div>
+            <a href="#kontak" class="btn-link" data-i18n="proj3.cta">Diskusi Studi Kasus &amp; QA →</a>
           </div>
         </article>
-
       </div>
     </div>
   </section>
@@ -154,41 +1067,61 @@
   <!-- ===== SERTIFIKASI & KREDENSIAL ===== -->
   <section id="sertifikasi" class="section">
     <div class="container">
-      <h2 class="section-title">Sertifikasi &amp; Kredensial</h2>
-      <p class="section-subtitle">Sertifikasi industri, lab teknis, dan apresiasi resmi yang memvalidasi kompetensi operasional dan analisis <em>cybersecurity</em>. Klik gambar sertifikat untuk melihat ukuran penuh.</p>
+      <h2 class="section-title" data-i18n="cert.title">Sertifikasi &amp; Kredensial</h2>
+      <p class="section-subtitle" data-i18n-html="cert.subtitle">
+        Sertifikasi industri, lab teknis, dan apresiasi resmi yang memvalidasi kompetensi operasional dan analisis <em>cybersecurity</em>. Klik gambar sertifikat untuk melihat ukuran penuh.
+      </p>
 
       <!-- Sorotan Sertifikat Bergambar -->
       <div class="cert-showcase">
         <div class="cert-feature-card">
           <div class="cert-img-wrap">
-            <img src="sertifikat-ceh.jpg" alt="Sertifikat EC-Council Certified Ethical Hacker (CEH)" class="zoomable" data-caption="EC-Council Certified Ethical Hacker (CEH) — Cert No: ECC0281459736 | Issued: 08 May 2026" onerror="this.onerror=null;this.src='https://placehold.co/650x498/0f172a/f59e0b?text=EC-Council+CEH+v13';" />
-            <span class="zoom-hint">Klik untuk perbesar</span>
+            <img
+              src="sertifikat-ceh.jpg"
+              alt="Sertifikat EC-Council Certified Ethical Hacker (CEH)"
+              class="zoomable"
+              data-caption-id="EC-Council Certified Ethical Hacker (CEH) — Cert No: ECC0281459736 | Issued: 08 Mei 2026"
+              data-caption-en="EC-Council Certified Ethical Hacker (CEH) — Cert No: ECC0281459736 | Issued: 08 May 2026"
+              onerror="this.onerror=null;this.src='https://placehold.co/650x498/0f172a/f59e0b?text=EC-Council+CEH+v13';"
+            />
+            <span class="zoom-hint" data-i18n="proj.zoomHint">Klik untuk perbesar</span>
           </div>
           <div class="cert-feature-info">
             <span class="cert-issuer">EC-Council • ANAB Accredited</span>
             <h3>Certified Ethical Hacker (CEH) v13</h3>
-            <p>Sertifikasi industri yang memvalidasi kompetensi <em>ethical hacking</em>, metodologi <em>penetration testing</em>, serta analisis dan mitigasi ancaman siber.</p>
+            <p data-i18n-html="cert1.desc">
+              Sertifikasi industri yang memvalidasi kompetensi <em>ethical hacking</em>, metodologi <em>penetration testing</em>, serta analisis dan mitigasi ancaman siber.
+            </p>
             <ul class="cert-meta">
-              <li><strong>No. Sertifikat:</strong> ECC0281459736</li>
-              <li><strong>Issued:</strong> 08 Mei 2026</li>
-              <li><strong>Renewable:</strong> 01 Juni 2027</li>
+              <li data-i18n-html="cert1.m1"><strong>No. Sertifikat:</strong> ECC0281459736</li>
+              <li data-i18n-html="cert1.m2"><strong>Issued:</strong> 08 Mei 2026</li>
+              <li data-i18n-html="cert1.m3"><strong>Renewable:</strong> 01 Juni 2027</li>
             </ul>
           </div>
         </div>
 
         <div class="cert-feature-card">
           <div class="cert-img-wrap">
-            <img src="sertifikat-csirt.jpg" alt="Sertifikat Apresiasi Diskominfo Provinsi Jawa Barat" class="zoomable" data-caption="Sertifikat Apresiasi Diskominfo Jabar (JabarProv-CSIRT) — No. 6551/KOM.03.05/DISKOMINFO" onerror="this.onerror=null;this.src='https://placehold.co/800x525/0f172a/10b981?text=Diskominfo+Jabar+CSIRT';" />
-            <span class="zoom-hint">Klik untuk perbesar</span>
+            <img
+              src="sertifikat-csirt.jpg"
+              alt="Sertifikat Apresiasi Diskominfo Provinsi Jawa Barat"
+              class="zoomable"
+              data-caption-id="Sertifikat Apresiasi Diskominfo Jabar (JabarProv-CSIRT) — No. 6551/KOM.03.05/DISKOMINFO"
+              data-caption-en="Certificate of Appreciation, Diskominfo West Java (JabarProv-CSIRT) — No. 6551/KOM.03.05/DISKOMINFO"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x525/0f172a/10b981?text=Diskominfo+Jabar+CSIRT';"
+            />
+            <span class="zoom-hint" data-i18n="proj.zoomHint">Klik untuk perbesar</span>
           </div>
           <div class="cert-feature-info">
             <span class="cert-issuer">Diskominfo Prov. Jawa Barat • JabarProv-CSIRT</span>
-            <h3>Sertifikat Apresiasi Responsible Disclosure</h3>
-            <p>Apresiasi resmi atas kontribusi pelaporan <em>vulnerability</em> aplikasi pada subdomain <code>jabarprov.go.id</code> secara <em>responsible disclosure</em>.</p>
+            <h3 data-i18n="cert2.title">Sertifikat Apresiasi Responsible Disclosure</h3>
+            <p data-i18n-html="cert2.desc">
+              Apresiasi resmi atas kontribusi pelaporan <em>vulnerability</em> aplikasi pada subdomain <code>jabarprov.go.id</code> secara <em>responsible disclosure</em>.
+            </p>
             <ul class="cert-meta">
-              <li><strong>Nomor:</strong> 6551/KOM.03.05/DISKOMINFO</li>
-              <li><strong>Periode:</strong> Oktober – Desember 2025</li>
-              <li><strong>Diterbitkan:</strong> Bandung, 23 Desember 2025 (BSrE BSSN)</li>
+              <li data-i18n-html="cert2.m1"><strong>Nomor:</strong> 6551/KOM.03.05/DISKOMINFO</li>
+              <li data-i18n-html="cert2.m2"><strong>Periode:</strong> Oktober – Desember 2025</li>
+              <li data-i18n-html="cert2.m3"><strong>Diterbitkan:</strong> Bandung, 23 Desember 2025 (BSrE BSSN)</li>
             </ul>
           </div>
         </div>
@@ -197,28 +1130,39 @@
       <!-- Sertifikasi & Lab Tambahan -->
       <div class="cert-grid">
         <div class="cert-card">
-          <span class="cert-issuer">CyberWarFare Labs • 25 Okt 2026</span>
+          <span class="cert-issuer" data-i18n="cert3.issuer">CyberWarFare Labs • 25 Okt 2026</span>
           <h3>Certified Cyber Security Analyst (C3SA)</h3>
-          <p>Fokus pada <em>SOC operations</em>, <em>alert triage</em>, <em>incident analysis</em>, dan pertahanan jaringan (ID: <code>6add8452b9f5a5dba8e5811b</code>).</p>
-          <a href="https://labs.cyberwarfare.live/credential/achievement/6add8452b9f5a5dba8e5811b" class="btn-link" target="_blank" rel="noopener noreferrer">Verifikasi Kredensial &rarr;</a>
+          <p data-i18n-html="cert3.desc">
+            Fokus pada <em>SOC operations</em>, <em>alert triage</em>, <em>incident analysis</em>, dan pertahanan jaringan (ID: <code>6add8452b9f5a5dba8e5811b</code>).
+          </p>
+          <a href="https://labs.cyberwarfare.live/credential/achievement/6add8452b9f5a5dba8e5811b" class="btn-link" target="_blank" rel="noopener noreferrer" data-i18n="cert3.cta">Verifikasi Kredensial →</a>
         </div>
+
         <div class="cert-card">
-          <span class="cert-issuer">APIsec University • 11 Mei 2025</span>
+          <span class="cert-issuer" data-i18n="cert4.issuer">APIsec University • 11 Mei 2025</span>
           <h3>APISec Certified Practitioner (ACP)</h3>
-          <p>Keamanan API, OWASP API Top 10, <em>API authentication</em>, serta <em>hardening</em> layanan API.</p>
-          <a href="https://www.credly.com/users/franda-teungku-mandella" class="btn-link" target="_blank" rel="noopener noreferrer">Lihat Badge di Credly &rarr;</a>
+          <p data-i18n-html="cert4.desc">
+            Keamanan API, OWASP API Top 10, <em>API authentication</em>, serta <em>hardening</em> layanan API.
+          </p>
+          <a href="https://www.credly.com/users/franda-teungku-mandella" class="btn-link" target="_blank" rel="noopener noreferrer" data-i18n="cert4.cta">Lihat Badge di Credly →</a>
         </div>
+
         <div class="cert-card">
-          <span class="cert-issuer">Red Team Leaders • 17 Apr 2026</span>
+          <span class="cert-issuer" data-i18n="cert5.issuer">Red Team Leaders • 17 Apr 2026</span>
           <h3>Intermediate Malware Analysis</h3>
-          <p>Analisis statis dan dinamis <em>malware</em> untuk mendukung <em>threat detection</em> dan <em>incident response</em> (ID: <code>74c79895b06da3cc</code>).</p>
-          <a href="https://courses.redteamleaders.com/completion/74c79895b06da3cc" class="btn-link" target="_blank" rel="noopener noreferrer">Verifikasi Sertifikat &rarr;</a>
+          <p data-i18n-html="cert5.desc">
+            Analisis statis dan dinamis <em>malware</em> untuk mendukung <em>threat detection</em> dan <em>incident response</em> (ID: <code>74c79895b06da3cc</code>).
+          </p>
+          <a href="https://courses.redteamleaders.com/completion/74c79895b06da3cc" class="btn-link" target="_blank" rel="noopener noreferrer" data-i18n="cert5.cta">Verifikasi Sertifikat →</a>
         </div>
+
         <div class="cert-card">
           <span class="cert-issuer">CyberDefenders • 100% Completed (9/9)</span>
           <h3>Tusk Infostealer Blue Team Lab</h3>
-          <p>Lab <em>Blue Team</em> dan <em>Threat Intelligence</em> untuk analisis TTP, ekstraksi IOC, dan pelacakan kampanye <em>infostealer</em>.</p>
-          <a href="https://cyberdefenders.org/blueteam-ctf-challenges/tusk-infostealer/" class="btn-link" target="_blank" rel="noopener noreferrer">Lihat Detail Lab &rarr;</a>
+          <p data-i18n-html="cert6.desc">
+            Lab <em>Blue Team</em> dan <em>Threat Intelligence</em> untuk analisis TTP, ekstraksi IOC, dan pelacakan kampanye <em>infostealer</em>.
+          </p>
+          <a href="https://cyberdefenders.org/blueteam-ctf-challenges/tusk-infostealer/" class="btn-link" target="_blank" rel="noopener noreferrer" data-i18n="cert6.cta">Lihat Detail Lab →</a>
         </div>
       </div>
     </div>
@@ -227,30 +1171,420 @@
   <!-- ===== KONTAK ===== -->
   <section id="kontak" class="section section-alt">
     <div class="container contact-box">
-      <h2 class="section-title">Kontak</h2>
-      <p class="contact-desc">Hubungi saya secara langsung untuk diskusi seputar <em>SOC operations</em>, <em>threat detection</em>, <em>responsible disclosure</em>, maupun kolaborasi proyek IT dan <em>cybersecurity</em>.</p>
+      <h2 class="section-title" data-i18n="contact.title">Kontak</h2>
+      <p class="contact-desc" data-i18n-html="contact.desc">
+        Hubungi saya secara langsung untuk diskusi seputar <em>SOC operations</em>, <em>threat detection</em>, <em>responsible disclosure</em>, maupun kolaborasi proyek IT dan <em>cybersecurity</em>.
+      </p>
+
       <div class="contact-links">
-        <a href="mailto:franda1722@gmail.com" class="contact-item"><strong>Email</strong><span>franda1722@gmail.com</span></a>
-        <a href="https://www.linkedin.com/in/franda-teungku-mandella/" target="_blank" rel="noopener noreferrer" class="contact-item"><strong>LinkedIn</strong><span>linkedin.com/in/franda-teungku-mandella</span></a>
-        <a href="https://www.instagram.com/frnd_okee/#" target="_blank" rel="noopener noreferrer" class="contact-item"><strong>Instagram</strong><span>@frnd_okee</span></a>
+        <div class="contact-item contact-item-email">
+          <div class="contact-email-head">
+            <strong>Email</strong>
+            <button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="franda1722@gmail.com">Salin</button>
+          </div>
+          <a href="mailto:franda1722@gmail.com">franda1722@gmail.com</a>
+        </div>
+
+        <a href="https://www.linkedin.com/in/franda-teungku-mandella/" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <strong>LinkedIn</strong>
+          <span>linkedin.com/in/franda-teungku-mandella</span>
+        </a>
+
+        <a href="https://github.com/MndelLa" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <strong>GitHub</strong>
+          <span>github.com/MndelLa</span>
+        </a>
+
+        <a href="https://www.instagram.com/frnd_okee/" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <strong>Instagram</strong>
+          <span>@frnd_okee</span>
+        </a>
       </div>
     </div>
   </section>
 
-<!-- ===== FOOTER ===== -->
+  <!-- ===== FOOTER ===== -->
   <footer>
     <div class="container">
-      <p id="footerText">&copy; 2026 Franda Teungku Mandella. All rights reserved.</p>
+      <p id="footerText">&copy; 2026 Franda Teungku Mandella. Dibuat dengan HTML, CSS &amp; JavaScript.</p>
     </div>
   </footer>
 
   <!-- ===== MODAL LIGHTBOX UNTUK ZOOM SERTIFIKAT ===== -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Tutup tampilan gambar">&times;</button>
+    <button type="button" class="lightbox-close" id="lightboxClose" data-i18n-aria="lightbox.closeAria" aria-label="Tutup tampilan gambar">&times;</button>
     <img id="lightboxImg" src="" alt="Pratinjau ukuran penuh" />
     <p id="lightboxCaption"></p>
   </div>
 
-  <script src="script.js"></script>
+  <script>
+    // Kamus terjemahan ID / EN
+    const translations = {
+      id: {
+        docTitle: 'Franda Teungku Mandella | Cyber Security Portfolio',
+        metaDesc: 'Portofolio Digital Franda Teungku Mandella — Cyber Security Analyst (CEH v13) & Mahasiswa S1 Sistem Informasi.',
+        'nav.statusAria': 'Status Ketersediaan',
+        'nav.status': 'Available for Collaboration',
+        'nav.home': 'Beranda',
+        'nav.about': 'Tentang',
+        'nav.projects': 'Proyek',
+        'nav.certs': 'Sertifikasi',
+        'nav.contact': 'Kontak',
+        'menu.aria': 'Buka menu navigasi',
+        'lightbox.closeAria': 'Tutup tampilan gambar',
+        'hero.badge': 'Cyber Security Analyst • CEH v13 • S1 Sistem Informasi',
+        'hero.title': 'Halo, saya <span>Franda Teungku Mandella</span>',
+        'hero.tagline': 'Cyber Security Analyst di Telkomsigma dan mahasiswa S1 Sistem Informasi Universitas Pamulang. Fokus pada <em>real-time SOC monitoring</em>, <em>threat detection</em> berbasis MITRE ATT&amp;CK, <em>incident response</em>, serta <em>pentest project management</em>.',
+        'hero.meta': 'Tangerang Selatan, Banten • WIB (UTC+7) • Open to Remote & Collaboration',
+        'hero.btnProjects': 'Lihat Studi Kasus',
+        'hero.btnCerts': 'Lihat Sertifikasi',
+        'about.title': 'Tentang Saya',
+        'about.p1': 'Saya <strong>Franda Teungku Mandella</strong>, Cyber Security Analyst sekaligus mahasiswa <strong>S1 Sistem Informasi di Universitas Pamulang</strong>. Pengalaman saya di industri IT dibangun secara bertahap—mulai dari <em>Network Operations Center (NOC)</em>, <em>technical reporting</em> dan <em>SOC L1 Lead</em>, mengelola proyek <em>penetration testing</em>, hingga menangani operasional <em>infrastructure, cloud,</em> dan <em>cybersecurity</em> di <strong>PT Sigma Cipta Caraka (Telkomsigma)</strong>.',
+        'about.p2': 'Terbiasa bekerja dengan SIEM (QRadar &amp; Wazuh), <em>log analysis</em>, dan simulasi <em>adversary</em>, sekaligus menjembatani temuan teknis dengan kebutuhan bisnis agar proses remediasi berjalan jelas dan terukur.',
+        'about.skillsTitle': 'Keahlian Utama',
+        'skill.1': 'SIEM Monitoring & Analysis (QRadar, Wazuh)',
+        'skill.2': 'Incident Response (SOC)',
+        'skill.3': 'MITRE ATT&CK & Atomic Red Team',
+        'skill.4': 'Sysmon & Log Forensics',
+        'skill.5': 'Vulnerability & Patch Management',
+        'skill.6': 'Pentest Project Management & QA',
+        'skill.7': 'Network Operations (NOC / RCA)',
+        'skill.8': 'Technical Security Reporting',
+        'exp1.year': 'Jan 2026 – Sekarang',
+        'exp1.desc': 'Associate Operation Team – Infrastructure, Cloud & Cyber Security (sebelumnya Junior Cyber Security Analyst)',
+        'exp2.year': 'Jul 2025 – Jan 2026',
+        'exp2.desc': 'Project Manager — End-to-end pentest project management & QA technical report',
+        'exp3.year': 'Nov 2023 – Jul 2025',
+        'exp3.desc': 'SOC L1 Lead / Security Engineer & Technical Report Security Analyst',
+        'exp4.year': 'Nov 2022 – Nov 2023',
+        'exp4.desc': 'Network Operations Center (NOC) — Network monitoring, troubleshooting, RCA & RFO reporting',
+        'edu.title': 'Pendidikan',
+        'edu1.year': 'Agu 2026 – Sekarang',
+        'edu1.major': 'S1 Sistem Informasi',
+        'edu2.year': 'Jul 2019 – Jul 2022',
+        'edu2.major': 'Teknik Komputer dan Jaringan',
+        'proj.title': 'Proyek, Publikasi & Studi Kasus',
+        'proj.subtitle': 'Tiga dokumentasi pilihan yang mencakup <em>Blue Team detection simulation</em>, <em>responsible disclosure</em>, dan <em>pentest project management</em>.',
+        'proj.zoomHint': 'Klik untuk perbesar',
+        'proj1.tag': 'Publikasi Medium • Blue Team',
+        'proj1.desc': 'Artikel teknis di publikasi Medium <em>PT. Cynnex Integrasi Solusi</em> (16 Juli 2025) yang membahas simulasi teknik <em>Living off the Land</em> menggunakan <code>Invoke-AtomicTest T1082</code> (<code>systeminfo</code> &amp; <em>registry query</em>) serta verifikasi <em>telemetry log</em>-nya pada <strong>Sysmon Event ID 1 (Process Create)</strong>.',
+        'proj1.tools': '<strong>Tools:</strong> Atomic Red Team, MITRE ATT&amp;CK, PowerShell, Sysmon, Medium',
+        'proj1.refl': '<strong>Refleksi:</strong> Menjalankan simulasi secara langsung memperlihatkan alur <em>parent-child process</em> antara <code>powershell.exe</code> dan <code>cmd.exe</code> di Event Viewer. Tantangan utamanya adalah membedakan perintah <em>legitimate</em> milik <em>sysadmin</em> dengan aktivitas <em>reconnaissance</em> agar <em>detection rule</em> tetap akurat dan minim <em>false positive</em>.',
+        'proj1.cta': 'Baca Artikel di Medium →',
+        'proj2.tag': 'Responsible Disclosure • CSIRT',
+        'proj2.title': 'Responsible Disclosure — Diskominfo Jabar',
+        'proj2.desc': 'Menemukan dan melaporkan <em>vulnerability</em> pada subdomain <code>jabarprov.go.id</code> melalui jalur <em>responsible disclosure</em> pada periode Oktober–Desember 2025. Atas kontribusi tersebut, saya menerima <strong>Sertifikat Apresiasi</strong> resmi dari Kepala Diskominfo Provinsi Jawa Barat (No. <code>6551/KOM.03.05/DISKOMINFO</code>, 23 Desember 2025, tersertifikasi BSrE BSSN).',
+        'proj2.tools': '<strong>Fokus:</strong> Web Vulnerability Assessment, PoC Validation, Responsible Disclosure',
+        'proj2.refl': '<strong>Refleksi:</strong> Dalam <em>vulnerability research</em>, menemukan <em>vulnerability</em> hanyalah langkah awal. Tantangan sebenarnya adalah menyusun <em>Proof of Concept (PoC)</em> yang <em>non-intrusive</em> agar tidak mengganggu layanan publik, serta berkoordinasi secara konstruktif dengan tim CSIRT hingga proses <em>patching</em> selesai.',
+        'proj2.cta': 'Lihat Dokumentasi di LinkedIn →',
+        'proj3.tag': 'Governance & QA',
+        'proj3.desc': 'Mengelola <em>end-to-end lifecycle</em> proyek <em>penetration testing</em>, mulai dari <em>scoping</em>, pengaturan <em>timeline</em> dan mitigasi risiko, hingga <em>Quality Assurance (QA)</em> laporan teknis—memastikan korelasi <em>raw evidence</em>, penilaian <em>severity</em>, serta rekomendasi remediasi sesuai SLA klien.',
+        'proj3.tools': '<strong>Fokus:</strong> Pentest Project Management, Technical QA, Risk Scoring, SLA Delivery',
+        'proj3.refl': '<strong>Refleksi:</strong> Tantangan terbesar saat menangani laporan <em>pentest</em> adalah menerjemahkan temuan teknis yang kompleks menjadi rekomendasi remediasi yang mudah dipahami sisi manajemen klien. Penerapan <em>QA checklist</em> berlapis membantu menjaga akurasi laporan dan ketepatan waktu <em>handover</em>.',
+        'proj3.cta': 'Diskusi Studi Kasus & QA →',
+        'cert.title': 'Sertifikasi & Kredensial',
+        'cert.subtitle': 'Sertifikasi industri, lab teknis, dan apresiasi resmi yang memvalidasi kompetensi operasional dan analisis <em>cybersecurity</em>. Klik gambar sertifikat untuk melihat ukuran penuh.',
+        'cert1.desc': 'Sertifikasi industri yang memvalidasi kompetensi <em>ethical hacking</em>, metodologi <em>penetration testing</em>, serta analisis dan mitigasi ancaman siber.',
+        'cert1.m1': '<strong>No. Sertifikat:</strong> ECC0281459736',
+        'cert1.m2': '<strong>Issued:</strong> 08 Mei 2026',
+        'cert1.m3': '<strong>Renewable:</strong> 01 Juni 2027',
+        'cert2.title': 'Sertifikat Apresiasi Responsible Disclosure',
+        'cert2.desc': 'Apresiasi resmi atas kontribusi pelaporan <em>vulnerability</em> aplikasi pada subdomain <code>jabarprov.go.id</code> secara <em>responsible disclosure</em>.',
+        'cert2.m1': '<strong>Nomor:</strong> 6551/KOM.03.05/DISKOMINFO',
+        'cert2.m2': '<strong>Periode:</strong> Oktober – Desember 2025',
+        'cert2.m3': '<strong>Diterbitkan:</strong> Bandung, 23 Desember 2025 (BSrE BSSN)',
+        'cert3.issuer': 'CyberWarFare Labs • 25 Okt 2026',
+        'cert3.desc': 'Fokus pada <em>SOC operations</em>, <em>alert triage</em>, <em>incident analysis</em>, dan pertahanan jaringan (ID: <code>6add8452b9f5a5dba8e5811b</code>).',
+        'cert3.cta': 'Verifikasi Kredensial →',
+        'cert4.issuer': 'APIsec University • 11 Mei 2025',
+        'cert4.desc': 'Keamanan API, OWASP API Top 10, <em>API authentication</em>, serta <em>hardening</em> layanan API.',
+        'cert4.cta': 'Lihat Badge di Credly →',
+        'cert5.issuer': 'Red Team Leaders • 17 Apr 2026',
+        'cert5.desc': 'Analisis statis dan dinamis <em>malware</em> untuk mendukung <em>threat detection</em> dan <em>incident response</em> (ID: <code>74c79895b06da3cc</code>).',
+        'cert5.cta': 'Verifikasi Sertifikat →',
+        'cert6.desc': 'Lab <em>Blue Team</em> dan <em>Threat Intelligence</em> untuk analisis TTP, ekstraksi IOC, dan pelacakan kampanye <em>infostealer</em>.',
+        'cert6.cta': 'Lihat Detail Lab →',
+        'contact.title': 'Kontak',
+        'contact.desc': 'Hubungi saya secara langsung untuk diskusi seputar <em>SOC operations</em>, <em>threat detection</em>, <em>responsible disclosure</em>, maupun kolaborasi proyek IT dan <em>cybersecurity</em>.',
+        copyLabel: 'Salin',
+        copiedLabel: 'Tersalin!',
+        footerText: (year) => `&copy; ${year} Franda Teungku Mandella. Dibuat dengan HTML, CSS &amp; JavaScript.`,
+        cv: {
+          href: 'assets/CV_Franda_ID.pdf?v=2026-12',
+          file: 'CV_Franda_Teungku_Mandella_ID.pdf',
+          label: 'Download CV (ID)'
+        }
+      },
+      en: {
+        docTitle: 'Franda Teungku Mandella | Cyber Security Portfolio',
+        metaDesc: 'Digital Portfolio of Franda Teungku Mandella — Cyber Security Analyst (CEH v13) & Information Systems Undergraduate.',
+        'nav.statusAria': 'Availability Status',
+        'nav.status': 'Available for Collaboration',
+        'nav.home': 'Home',
+        'nav.about': 'About',
+        'nav.projects': 'Projects',
+        'nav.certs': 'Certifications',
+        'nav.contact': 'Contact',
+        'menu.aria': 'Toggle navigation menu',
+        'lightbox.closeAria': 'Close image preview',
+        'hero.badge': 'Cyber Security Analyst • CEH v13 • B.Sc. Information Systems',
+        'hero.title': "Hi, I'm <span>Franda Teungku Mandella</span>",
+        'hero.tagline': 'Cyber Security Analyst at Telkomsigma and Information Systems undergraduate at Universitas Pamulang. Focused on <em>real-time SOC monitoring</em>, MITRE ATT&amp;CK-based <em>threat detection</em>, <em>incident response</em>, and <em>pentest project management</em>.',
+        'hero.meta': 'South Tangerang, Banten, Indonesia • WIB (UTC+7) • Open to Remote & Collaboration',
+        'hero.btnProjects': 'View Case Studies',
+        'hero.btnCerts': 'View Certifications',
+        'about.title': 'About Me',
+        'about.p1': 'I am <strong>Franda Teungku Mandella</strong>, a Cyber Security Analyst and <strong>Information Systems undergraduate at Universitas Pamulang</strong>. My IT career progressed step by step—from <em>Network Operations Center (NOC)</em>, <em>technical security reporting</em>, and <em>SOC L1 Lead</em>, to managing <em>penetration testing</em> engagements, and now supporting <em>infrastructure, cloud,</em> and <em>cybersecurity</em> operations at <strong>PT Sigma Cipta Caraka (Telkomsigma)</strong>.',
+        'about.p2': 'Experienced in SIEM workflows (QRadar &amp; Wazuh), <em>log analysis</em>, and <em>adversary simulation</em>, while translating technical findings into clear, measurable business remediation.',
+        'about.skillsTitle': 'Core Skills',
+        'skill.1': 'SIEM Monitoring & Analysis (QRadar, Wazuh)',
+        'skill.2': 'Incident Response (SOC)',
+        'skill.3': 'MITRE ATT&CK & Atomic Red Team',
+        'skill.4': 'Sysmon & Log Forensics',
+        'skill.5': 'Vulnerability & Patch Management',
+        'skill.6': 'Pentest Project Management & QA',
+        'skill.7': 'Network Operations (NOC / RCA)',
+        'skill.8': 'Technical Security Reporting',
+        'exp1.year': 'Jan 2026 – Present',
+        'exp1.desc': 'Associate Operation Team – Infrastructure, Cloud & Cyber Security (previously Junior Cyber Security Analyst)',
+        'exp2.year': 'Jul 2025 – Jan 2026',
+        'exp2.desc': 'Project Manager — End-to-end pentest project management & technical report QA',
+        'exp3.year': 'Nov 2023 – Jul 2025',
+        'exp3.desc': 'SOC L1 Lead / Security Engineer & Technical Report Security Analyst',
+        'exp4.year': 'Nov 2022 – Nov 2023',
+        'exp4.desc': 'Network Operations Center (NOC) — Network monitoring, troubleshooting, RCA & RFO reporting',
+        'edu.title': 'Education',
+        'edu1.year': 'Aug 2026 – Present',
+        'edu1.major': 'B.Sc. in Information Systems',
+        'edu2.year': 'Jul 2019 – Jul 2022',
+        'edu2.major': 'Computer and Network Engineering',
+        'proj.title': 'Projects, Publications & Case Studies',
+        'proj.subtitle': 'Three selected highlights covering <em>Blue Team detection simulation</em>, <em>responsible disclosure</em>, and <em>pentest project management</em>.',
+        'proj.zoomHint': 'Click to enlarge',
+        'proj1.tag': 'Medium Publication • Blue Team',
+        'proj1.desc': 'Technical article published on <em>PT. Cynnex Integrasi Solusi</em> Medium (16 July 2025) covering <em>Living off the Land</em> simulation with <code>Invoke-AtomicTest T1082</code> (<code>systeminfo</code> &amp; <em>registry queries</em>) and log telemetry validation in <strong>Sysmon Event ID 1 (Process Create)</strong>.',
+        'proj1.tools': '<strong>Tools:</strong> Atomic Red Team, MITRE ATT&amp;CK, PowerShell, Sysmon, Medium',
+        'proj1.refl': '<strong>Key Takeaway:</strong> Running the simulation hands-on highlighted the <em>parent-child process</em> chain between <code>powershell.exe</code> and <code>cmd.exe</code> in Event Viewer. The main challenge was separating legitimate <em>sysadmin</em> commands from <em>reconnaissance</em> activity to keep detection rules accurate with minimal <em>false positives</em>.',
+        'proj1.cta': 'Read Article on Medium →',
+        'proj2.tag': 'Responsible Disclosure • CSIRT',
+        'proj2.title': 'Responsible Disclosure — West Java Gov (Diskominfo Jabar)',
+        'proj2.desc': 'Identified and responsibly reported a vulnerability on a <code>jabarprov.go.id</code> subdomain between October and December 2025. Received an official <strong>Certificate of Appreciation</strong> from the Head of Diskominfo West Java Province (No. <code>6551/KOM.03.05/DISKOMINFO</code>, 23 December 2025, BSrE BSSN certified).',
+        'proj2.tools': '<strong>Focus:</strong> Web Vulnerability Assessment, PoC Validation, Responsible Disclosure',
+        'proj2.refl': '<strong>Key Takeaway:</strong> In vulnerability research, discovering the flaw is only the first step. The real challenge is crafting a <em>non-intrusive Proof of Concept (PoC)</em> that protects public services and coordinating constructively with the CSIRT team through remediation.',
+        'proj2.cta': 'View Documentation on LinkedIn →',
+        'proj3.tag': 'Governance & QA',
+        'proj3.desc': 'Managed the <em>end-to-end lifecycle</em> of penetration testing engagements—from <em>scoping</em>, <em>timeline</em> tracking, and risk mitigation to technical report <em>Quality Assurance (QA)</em>, ensuring accurate <em>raw evidence</em> correlation, severity ratings, and SLA-aligned remediation guidance.',
+        'proj3.tools': '<strong>Focus:</strong> Pentest Project Management, Technical QA, Risk Scoring, SLA Delivery',
+        'proj3.refl': '<strong>Key Takeaway:</strong> The hardest part of pentest reporting is translating complex technical findings into remediation guidance that client management can act on immediately. A layered <em>QA checklist</em> keeps both report accuracy and handover schedules on track.',
+        'proj3.cta': 'Discuss Case Study & QA →',
+        'cert.title': 'Certifications & Credentials',
+        'cert.subtitle': 'Industry certifications, hands-on labs, and official recognition validating operational and analytical cybersecurity skills. Click any certificate image to view full size.',
+        'cert1.desc': 'Industry certification validating <em>ethical hacking</em> competencies, <em>penetration testing</em> methodology, and cyber threat analysis and mitigation.',
+        'cert1.m1': '<strong>Certificate No:</strong> ECC0281459736',
+        'cert1.m2': '<strong>Issued:</strong> 08 May 2026',
+        'cert1.m3': '<strong>Renewable:</strong> 01 June 2027',
+        'cert2.title': 'Certificate of Appreciation — Responsible Disclosure',
+        'cert2.desc': 'Official recognition for responsibly disclosing a web application vulnerability on a <code>jabarprov.go.id</code> subdomain.',
+        'cert2.m1': '<strong>Number:</strong> 6551/KOM.03.05/DISKOMINFO',
+        'cert2.m2': '<strong>Period:</strong> October – December 2025',
+        'cert2.m3': '<strong>Issued:</strong> Bandung, 23 December 2025 (BSrE BSSN)',
+        'cert3.issuer': 'CyberWarFare Labs • 25 Oct 2026',
+        'cert3.desc': 'Focused on <em>SOC operations</em>, <em>alert triage</em>, <em>incident analysis</em>, and network defense (ID: <code>6add8452b9f5a5dba8e5811b</code>).',
+        'cert3.cta': 'Verify Credential →',
+        'cert4.issuer': 'APIsec University • 11 May 2025',
+        'cert4.desc': 'API security, OWASP API Top 10, <em>API authentication</em>, and API service <em>hardening</em>.',
+        'cert4.cta': 'View Badge on Credly →',
+        'cert5.issuer': 'Red Team Leaders • 17 Apr 2026',
+        'cert5.desc': 'Static and dynamic <em>malware</em> analysis supporting <em>threat detection</em> and <em>incident response</em> (ID: <code>74c79895b06da3cc</code>).',
+        'cert5.cta': 'Verify Certificate →',
+        'cert6.desc': 'Hands-on <em>Blue Team</em> and <em>Threat Intelligence</em> lab covering TTP analysis, IOC extraction, and <em>infostealer</em> campaign tracking.',
+        'cert6.cta': 'View Lab Details →',
+        'contact.title': 'Contact',
+        'contact.desc': 'Reach out directly to discuss <em>SOC operations</em>, <em>threat detection</em>, <em>responsible disclosure</em>, or IT and cybersecurity project collaborations.',
+        copyLabel: 'Copy',
+        copiedLabel: 'Copied!',
+        footerText: (year) => `&copy; ${year} Franda Teungku Mandella. Built with HTML, CSS &amp; JavaScript.`,
+        cv: {
+          href: 'assets/CV_Franda_EN.pdf?v=2026-12',
+          file: 'CV_Franda_Teungku_Mandella_EN.pdf',
+          label: 'Download CV (EN)'
+        }
+      }
+    };
+
+    let currentLang = 'id';
+    try {
+      if (localStorage.getItem('portfolio_lang') === 'en') currentLang = 'en';
+    } catch {}
+
+    let copyResetTimer = null;
+
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'id';
+      const dict = translations[currentLang];
+
+      document.documentElement.lang = currentLang;
+      document.title = dict.docTitle;
+
+      const metaDesc = document.getElementById('metaDesc');
+      if (metaDesc) metaDesc.setAttribute('content', dict.metaDesc);
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-aria');
+        if (dict[key]) el.setAttribute('aria-label', dict[key]);
+      });
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-lang') === currentLang;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+
+      const cvBtn = document.getElementById('downloadCvBtn');
+      if (cvBtn && dict.cv) {
+        cvBtn.href = dict.cv.href;
+        cvBtn.download = dict.cv.file;
+        cvBtn.textContent = dict.cv.label;
+      }
+
+      const copyBtn = document.getElementById('copyEmailBtn');
+      if (copyBtn && !copyBtn.classList.contains('copied')) {
+        copyBtn.textContent = dict.copyLabel;
+      }
+
+      const footerText = document.getElementById('footerText');
+      if (footerText) {
+        footerText.innerHTML = dict.footerText(new Date().getFullYear());
+      }
+
+      try {
+        localStorage.setItem('portfolio_lang', currentLang);
+      } catch {}
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setLanguage(btn.getAttribute('data-lang'));
+      });
+    });
+
+    // Toggle menu navigasi pada layar HP
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+      });
+
+      navLinks.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('active');
+        });
+      });
+    }
+
+    // Tombol salin email
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', async () => {
+        const email = copyEmailBtn.getAttribute('data-email') || 'franda1722@gmail.com';
+        try {
+          await navigator.clipboard.writeText(email);
+        } catch {
+          const temp = document.createElement('textarea');
+          temp.value = email;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        }
+
+        copyEmailBtn.classList.add('copied');
+        copyEmailBtn.textContent = translations[currentLang].copiedLabel;
+
+        clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(() => {
+          copyEmailBtn.classList.remove('copied');
+          copyEmailBtn.textContent = translations[currentLang].copyLabel;
+        }, 2000);
+      });
+    }
+
+    // Animasi muncul halus saat scroll
+    const revealElements = document.querySelectorAll(
+      '.card, .cert-feature-card, .cert-card, .exp-item, .edu-item, .contact-item'
+    );
+    revealElements.forEach((el) => el.classList.add('reveal'));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    revealElements.forEach((el) => observer.observe(el));
+
+    // Lightbox (klik gambar sertifikat/proyek untuk perbesar)
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.zoomable').forEach((img) => {
+      img.addEventListener('click', () => {
+        if (!lightbox || !lightboxImg) return;
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        if (lightboxCaption) {
+          const cap = img.getAttribute(`data-caption-${currentLang}`) || img.getAttribute('data-caption-id') || img.alt;
+          lightboxCaption.textContent = cap;
+        }
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    if (lightboxClose) {
+      lightboxClose.addEventListener('click', closeLightbox);
+    }
+
+    if (lightbox) {
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Terapkan bahasa awal
+    setLanguage(currentLang);
+  </script>
 </body>
 </html>
