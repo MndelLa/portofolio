@@ -1,325 +1,485 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CV - Franda Teungku Mandella (ID)</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 9.2pt;
-      line-height: 1.38;
-      color: #111827;
-      background: #e5e7eb;
-      padding: 20px 12px;
+    :root {
+      --primary: #0f172a;
+      --accent: #1d4ed8;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --soft-bg: #f1f5f9;
     }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", "Inter", Arial, Helvetica, sans-serif;
+      background: #e2e8f0;
+      color: var(--text);
+      font-size: 9.4pt;
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+    }
+
     .toolbar {
       max-width: 210mm;
-      margin: 0 auto 12px;
+      margin: 16px auto 0;
+      padding: 10px 16px;
+      background: var(--primary);
+      color: #f8fafc;
+      border-radius: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 10px 16px;
-      border-radius: 6px;
-      font-size: 9pt;
+      font-size: 9.5pt;
     }
+
     .toolbar button {
-      background: #38bdf8;
-      color: #0b1120;
+      background: var(--accent);
+      color: #ffffff;
       border: none;
-      padding: 7px 14px;
-      border-radius: 4px;
-      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 9pt;
       cursor: pointer;
-      white-space: nowrap;
     }
+
+    .toolbar button:hover {
+      background: #1e40af;
+    }
+
     .page {
-      max-width: 210mm;
-      margin: 0 auto;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto 28px;
+      padding: 13mm 14mm;
       background: #ffffff;
-      padding: 13mm 15mm;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.14);
     }
-    header {
-      border-bottom: 1.5px solid #111827;
-      padding-bottom: 8px;
+
+    /* Header */
+    .cv-header {
+      border-bottom: 2.5px solid var(--primary);
+      padding-bottom: 9px;
       margin-bottom: 11px;
-      text-align: center;
     }
-    h1 {
-      font-size: 17.5pt;
+
+    .cv-header h1 {
+      font-size: 19pt;
+      font-weight: 800;
       letter-spacing: 0.4px;
-      margin-bottom: 2px;
+      color: var(--primary);
+      line-height: 1.15;
     }
-    .headline {
-      font-size: 9.6pt;
-      font-weight: 700;
-      color: #1f2937;
-      margin-bottom: 4px;
+
+    .cv-headline {
+      font-size: 10pt;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 3px;
     }
-    .contact {
-      font-size: 8.5pt;
-      color: #374151;
+
+    .cv-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin-top: 6px;
+      font-size: 8.6pt;
+      color: var(--muted);
     }
-    .contact a {
-      color: #1f2937;
+
+    .cv-contact a {
+      color: var(--muted);
       text-decoration: none;
     }
+
+    .cv-contact a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Section */
     section {
-      margin-bottom: 10px;
+      margin-bottom: 11px;
     }
-    h2 {
+
+    .section-title {
       font-size: 10pt;
-      text-transform: uppercase;
+      font-weight: 700;
       letter-spacing: 0.6px;
-      color: #0f172a;
-      border-bottom: 1px solid #9ca3af;
+      text-transform: uppercase;
+      color: var(--primary);
+      border-bottom: 1.2px solid var(--border);
       padding-bottom: 2px;
-      margin-bottom: 6px;
-      break-after: avoid;
-      page-break-after: avoid;
+      margin-bottom: 7px;
     }
-    .summary {
+
+    .summary-text {
       text-align: justify;
-      color: #1f2937;
+      color: var(--text);
     }
-    .entry {
-      margin-bottom: 8px;
+
+    /* Experience & Project Items */
+    .item {
+      margin-bottom: 8.5px;
       break-inside: avoid;
       page-break-inside: avoid;
     }
-    .entry-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 9.4pt;
+
+    .item:last-child {
+      margin-bottom: 0;
     }
-    .entry-sub {
+
+    .item-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 10px;
-      font-style: italic;
-      color: #374151;
-      font-size: 8.9pt;
+      gap: 12px;
+    }
+
+    .item-org {
+      font-size: 9.7pt;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .item-meta {
+      font-size: 8.5pt;
+      color: var(--muted);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .item-role {
+      font-size: 9.1pt;
+      font-weight: 600;
+      color: var(--accent);
       margin-bottom: 2px;
     }
-    .meta-right {
-      white-space: nowrap;
-      font-size: 8.6pt;
-      color: #374151;
+
+    .item-sub {
+      font-size: 8.5pt;
+      color: var(--muted);
+      margin-bottom: 3px;
     }
-    ul {
+
+    .item-sub a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    ul.clean-list {
       padding-left: 16px;
       margin-top: 2px;
     }
-    li {
-      margin-bottom: 2px;
+
+    ul.clean-list li {
+      margin-bottom: 2.3px;
+      text-align: left;
     }
-    .tight-list li {
-      margin-bottom: 2.5px;
+
+    /* Skills */
+    .skills-list {
+      list-style: none;
+      padding: 0;
     }
+
+    .skills-list li {
+      margin-bottom: 3.5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .skills-list strong {
+      color: var(--primary);
+    }
+
+    /* Simple rows (Certifications, Training, Education) */
+    .compact-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .compact-list li {
+      margin-bottom: 3.2px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 4px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .edu-row .edu-school {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .edu-row .edu-major {
+      color: var(--text);
+    }
+
+    .edu-row .edu-date {
+      font-size: 8.5pt;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 8.6pt;
+      background: var(--soft-bg);
+      padding: 0.5px 3px;
+      border-radius: 3px;
+    }
+
+    /* Print / Save as PDF */
     @page {
       size: A4;
       margin: 11mm 13mm;
     }
+
     @media print {
-      body { background: #ffffff; padding: 0; }
-      .toolbar { display: none; }
-      .page { max-width: none; padding: 0; box-shadow: none; }
+      body {
+        background: #ffffff;
+        font-size: 9.2pt;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      a {
+        color: inherit !important;
+        text-decoration: none !important;
+      }
+
+      code {
+        background: transparent;
+        padding: 0;
+      }
     }
   </style>
 </head>
 <body>
+
   <div class="toolbar">
-    <span>Versi Indonesia (ATS-Friendly, A4) — Pilih "Save as PDF", matikan "Headers and footers"</span>
-    <button onclick="window.print()">Simpan sebagai PDF</button>
+    <span>Preview CV (A4) — saat simpan ke PDF, matikan opsi <strong>Headers and footers</strong> &amp; pilih <strong>Margins: Default</strong>.</span>
+    <button type="button" onclick="window.print()">Cetak / Simpan PDF</button>
   </div>
 
   <main class="page">
-    <header>
+    <!-- HEADER -->
+    <header class="cv-header">
       <h1>FRANDA TEUNGKU MANDELLA</h1>
-      <div class="headline">Cyber Security Analyst | SOC Operations, Threat Detection &amp; Pentest Project Management</div>
-      <div class="contact">
-        Tangerang Selatan, Banten &bull;
-        <a href="tel:+6281313012502">+62 813-1301-2502</a> &bull;
-        <a href="mailto:franda1722@gmail.com">franda1722@gmail.com</a><br />
-        <a href="https://www.linkedin.com/in/franda-teungku-mandella">linkedin.com/in/franda-teungku-mandella</a> &bull;
-        <a href="https://mndella.github.io/portofolio/">mndella.github.io/portofolio</a> &bull;
-        <a href="https://github.com/MndelLa">github.com/MndelLa</a>
+      <div class="cv-headline">Cyber Security Analyst | SOC Operations, Threat Detection &amp; Pentest Project Management</div>
+      <div class="cv-contact">
+        <span>Tangerang Selatan, Banten</span>
+        <span>•</span>
+        <span>+62813-1301-2502</span>
+        <span>•</span>
+        <a href="mailto:franda1722@gmail.com">franda1722@gmail.com</a>
+        <span>•</span>
+        <a href="https://linkedin.com/in/franda-teungku-mandella" target="_blank" rel="noopener">linkedin.com/in/franda-teungku-mandella</a>
+        <span>•</span>
+        <a href="https://mndella.github.io/portofolio/" target="_blank" rel="noopener">mndella.github.io/portofolio</a>
+        <span>•</span>
+        <a href="https://github.com/MndelLa" target="_blank" rel="noopener">github.com/MndelLa</a>
       </div>
     </header>
 
+    <!-- RINGKASAN PROFESIONAL -->
     <section>
-      <h2>Ringkasan Profesional</h2>
-      <p class="summary">
-        Profesional Keamanan Siber dengan pengalaman bertahap di operasional jaringan (NOC), pelaporan teknis keamanan, kepemimpinan tim SOC L1, manajemen proyek penetration testing, hingga operasional infrastruktur, cloud, dan keamanan siber di Telkomsigma. Terbiasa melakukan pemantauan SIEM secara real-time menggunakan IBM QRadar dan Wazuh, investigasi insiden, log forensics berbasis Sysmon dan MITRE ATT&amp;CK, serta menjembatani temuan teknis dengan kebutuhan bisnis agar remediasi berjalan tepat waktu sesuai SLA.
+      <h2 class="section-title">Ringkasan Profesional</h2>
+      <p class="summary-text">
+        <strong>Cyber Security Analyst</strong> dengan pengalaman bertahap di <strong>Network Operations Center (NOC)</strong>,
+        <em>technical security reporting</em>, <strong>SOC L1 Lead</strong>, dan <strong>Pentest Project Management</strong>
+        hingga operasional <em>infrastructure</em>, <em>cloud</em>, dan <em>cybersecurity</em> di Telkomsigma. Terbiasa
+        melakukan <em>real-time SIEM monitoring</em> (<strong>IBM QRadar</strong> dan <strong>Wazuh</strong>),
+        <em>alert triage</em>, <em>incident response</em>, <em>log forensics</em> berbasis <strong>Sysmon</strong> dan
+        <strong>MITRE ATT&amp;CK</strong>, serta menjembatani temuan teknis dengan kebutuhan bisnis agar
+        <em>remediation</em> berjalan tepat waktu sesuai <strong>SLA</strong>.
       </p>
     </section>
 
+    <!-- PENGALAMAN KERJA -->
     <section>
-      <h2>Pengalaman Kerja</h2>
+      <h2 class="section-title">Pengalaman Kerja</h2>
 
-      <div class="entry">
-        <div class="entry-head">
-          <span>PT Sigma Cipta Caraka (Telkomsigma)</span>
-          <span class="meta-right">Tangerang Selatan, Banten</span>
+      <article class="item">
+        <div class="item-header">
+          <div class="item-org">PT Sigma Cipta Caraka (Telkomsigma)</div>
+          <div class="item-meta">Tangerang Selatan, Banten &nbsp;|&nbsp; Jan 2026 – Sekarang</div>
         </div>
-        <div class="entry-sub">
-          <span>Associate Operation Team – Infrastructure, Cloud &amp; Cyber Security (sebelumnya Junior Cyber Security Analyst)</span>
-          <span class="meta-right">Jan 2026 – Sekarang</span>
-        </div>
-        <ul>
-          <li>Melakukan pemantauan keamanan secara real-time untuk mendeteksi ancaman, anomali, dan aktivitas mencurigakan pada infrastruktur serta layanan cloud perusahaan.</li>
-          <li>Menangani triase awal dan investigasi insiden keamanan (SOC L1) sesuai incident response plan, termasuk memfilter false positive dan mengeskalasi ancaman valid ke tim L2/L3.</li>
-          <li>Mengoperasikan dan mengoptimalkan platform SIEM (IBM QRadar &amp; Wazuh) untuk korelasi event serta analisis log mendalam.</li>
-          <li>Menyusun laporan harian terkait temuan keamanan, status eskalasi, dan kondisi operasional sistem.</li>
+        <div class="item-role">Associate Operation Team – Infrastructure, Cloud &amp; Cyber Security (sebelumnya Junior Cyber Security Analyst)</div>
+        <ul class="clean-list">
+          <li>Melakukan <em>real-time security monitoring</em> untuk mendeteksi <em>threat</em>, anomali, dan <em>suspicious activity</em> pada <em>infrastructure</em> serta <em>cloud services</em> perusahaan.</li>
+          <li>Menangani <em>alert triage</em> dan <em>incident investigation</em> (<strong>SOC L1</strong>) sesuai <em>Incident Response Plan</em>, termasuk memfilter <em>false positive</em> dan melakukan <em>escalation</em> ancaman valid ke tim <strong>L2/L3</strong>.</li>
+          <li>Mengoperasikan dan mengoptimalkan platform <strong>SIEM</strong> (<strong>IBM QRadar</strong> &amp; <strong>Wazuh</strong>) untuk <em>event correlation</em> serta <em>log analysis</em> mendalam.</li>
+          <li>Menyusun laporan harian terkait <em>security findings</em>, status <em>escalation</em>, dan kondisi <em>operational health</em> sistem.</li>
         </ul>
-      </div>
+      </article>
 
-      <div class="entry">
-        <div class="entry-head">
-          <span>PT Cywa Informatika Algoritma</span>
-          <span class="meta-right">Jakarta Selatan, Indonesia</span>
+      <article class="item">
+        <div class="item-header">
+          <div class="item-org">PT Cywa Informatika Algoritma</div>
+          <div class="item-meta">Jakarta Selatan, Indonesia &nbsp;|&nbsp; Jul 2025 – Jan 2026</div>
         </div>
-        <div class="entry-sub">
-          <span>Project Manager — Penetration Testing</span>
-          <span class="meta-right">Jul 2025 – Jan 2026</span>
-        </div>
-        <ul>
-          <li>Memimpin siklus hidup proyek penetration testing secara end-to-end dan memastikan <strong>100% proyek selesai tepat waktu</strong> sesuai jadwal dan spesifikasi klien.</li>
-          <li>Merumuskan rencana proyek, ruang lingkup (scoping), dan timeline detail guna menyelaraskan tim teknis dan pemangku kepentingan klien.</li>
-          <li>Mengidentifikasi serta memitigasi risiko teknis dan sumber daya sejak dini untuk mencegah keterlambatan kritis pada jadwal pengiriman.</li>
-          <li>Melakukan Quality Assurance (QA) akhir atas laporan teknis pentest, memvalidasi akurasi bukti temuan, tingkat severity, dan kejelasan rekomendasi remediasi.</li>
-          <li>Mengelola proses serah terima (handover) dan persetujuan akhir klien.</li>
+        <div class="item-role">Project Manager – Penetration Testing</div>
+        <ul class="clean-list">
+          <li>Memimpin <em>end-to-end pentest project lifecycle</em> dan memastikan 100% proyek selesai tepat waktu sesuai jadwal dan spesifikasi klien.</li>
+          <li>Merumuskan <em>project plan</em>, <em>scoping</em>, dan <em>timeline</em> detail guna menyelaraskan tim teknis dan <em>stakeholder</em> klien.</li>
+          <li>Mengidentifikasi serta memitigasi risiko teknis dan <em>resource</em> sejak dini untuk mencegah <em>critical delay</em> pada jadwal <em>delivery</em>.</li>
+          <li>Melakukan <em>final Quality Assurance (QA)</em> menggunakan <em>QA checklist</em> berlapis atas <em>technical pentest report</em>, memvalidasi <em>raw evidence</em>, <em>severity rating</em> (<em>risk scoring</em>), dan kejelasan <em>remediation recommendations</em>.</li>
+          <li>Mengelola proses <em>handover</em> dan <em>client sign-off</em> akhir.</li>
         </ul>
-      </div>
+      </article>
 
-      <div class="entry">
-        <div class="entry-head">
-          <span>PT Cynnex Integrasi Solusi</span>
-          <span class="meta-right">Jakarta Selatan, Indonesia</span>
+      <article class="item">
+        <div class="item-header">
+          <div class="item-org">PT Cynnex Integrasi Solusi</div>
+          <div class="item-meta">Jakarta Selatan, Indonesia &nbsp;|&nbsp; Feb 2025 – Jul 2025</div>
         </div>
-        <div class="entry-sub">
-          <span>SOC L1 Lead</span>
-          <span class="meta-right">Feb 2025 – Jul 2025</span>
-        </div>
-        <ul>
-          <li>Memimpin operasional pemantauan harian dan analisis peringatan keamanan dari SIEM serta perangkat keamanan lainnya.</li>
-          <li>Memastikan eskalasi insiden ke SOC L2 dan tim terkait berlangsung akurat berdasarkan analisis log dan korelasi bukti.</li>
-          <li>Mengawasi kepatuhan tim terhadap Standard Operating Procedures (SOP) dalam triase, dokumentasi, dan respons insiden.</li>
-          <li>Menyusun simulasi deteksi Living off the Land berbasis MITRE ATT&amp;CK dan mempublikasikan artikel teknis terkait analisis telemetry Sysmon.</li>
+        <div class="item-role">SOC L1 Lead</div>
+        <ul class="clean-list">
+          <li>Memimpin <em>daily SOC monitoring</em> dan <em>alert analysis</em> dari <strong>SIEM</strong> serta <em>security appliances</em> lainnya.</li>
+          <li>Memastikan <em>incident escalation</em> ke <strong>SOC L2</strong> dan tim terkait berlangsung akurat berdasarkan <em>log analysis</em> dan <em>evidence correlation</em>.</li>
+          <li>Mengawasi <em>SOP compliance</em> tim dalam <em>alert triage</em>, dokumentasi insiden, dan <em>incident response</em>.</li>
+          <li>Menyusun simulasi deteksi <em>Living off the Land</em> berbasis <strong>MITRE ATT&amp;CK</strong> dan mempublikasikan artikel teknis terkait analisis <em>Sysmon telemetry</em>.</li>
         </ul>
-      </div>
+      </article>
 
-      <div class="entry">
-        <div class="entry-head">
-          <span>PT Cynnex Integrasi Solusi</span>
-          <span class="meta-right">Jakarta Selatan, Indonesia</span>
+      <article class="item">
+        <div class="item-header">
+          <div class="item-org">PT Cynnex Integrasi Solusi</div>
+          <div class="item-meta">Jakarta Selatan, Indonesia &nbsp;|&nbsp; Nov 2023 – Jan 2025</div>
         </div>
-        <div class="entry-sub">
-          <span>Technical Report – Security Analyst</span>
-          <span class="meta-right">Nov 2023 – Jan 2025</span>
-        </div>
-        <ul>
-          <li>Menganalisis bukti dan data mentah dari tim pentester serta mengkorelasikannya dengan temuan kerentanan untuk memvalidasi tingkat risiko secara akurat.</li>
-          <li>Menyusun laporan teknis komprehensif sesuai standar industri dan Service Level Agreement (SLA) klien.</li>
-          <li>Merumuskan rekomendasi mitigasi teknis maupun non-teknis yang selaras dengan prioritas bisnis klien.</li>
-          <li>Menjalankan proses QA dan revisi berkelanjutan bersama tim teknis dan manajemen hingga laporan final siap diserahkan.</li>
+        <div class="item-role">Technical Report – Security Analyst</div>
+        <ul class="clean-list">
+          <li>Menganalisis <em>raw evidence</em> dari tim <em>pentester</em> serta mengkorelasikannya dengan <em>vulnerability findings</em> untuk memvalidasi <em>risk rating</em> secara akurat.</li>
+          <li>Menyusun <em>technical security report</em> komprehensif sesuai standar industri dan <strong>Service Level Agreement (SLA)</strong> klien.</li>
+          <li>Merumuskan <em>technical</em> maupun <em>non-technical remediation recommendations</em> yang selaras dengan prioritas bisnis klien.</li>
+          <li>Menjalankan proses <em>iterative QA</em> dan revisi berkelanjutan bersama tim teknis dan manajemen hingga <em>final report delivery</em>.</li>
         </ul>
-      </div>
+      </article>
 
-      <div class="entry">
-        <div class="entry-head">
-          <span>PT Victory Network Indonesia</span>
-          <span class="meta-right">Jakarta Barat, Indonesia</span>
+      <article class="item">
+        <div class="item-header">
+          <div class="item-org">PT Victory Network Indonesia</div>
+          <div class="item-meta">Jakarta Barat, Indonesia &nbsp;|&nbsp; Nov 2022 – Nov 2023</div>
         </div>
-        <div class="entry-sub">
-          <span>Network Operations Center (NOC)</span>
-          <span class="meta-right">Nov 2022 – Nov 2023</span>
-        </div>
-        <ul>
-          <li>Memelihara ketersediaan jaringan menggunakan monitoring tool The Dude untuk menjaga performa layanan pelanggan.</li>
-          <li>Melakukan Root Cause Analysis (RCA) dan troubleshooting perangkat keras maupun lunak (router, switch, MikroTik) guna meminimalkan downtime.</li>
-          <li>Mendokumentasikan laporan Reason for Outage (RFO) untuk insiden besar sesuai target SLA perusahaan.</li>
-          <li>Berkoordinasi dengan tim internal dan vendor eksternal dalam eskalasi gangguan koneksi serta melakukan konfigurasi dasar untuk aktivasi layanan baru.</li>
+        <div class="item-role">Network Operations Center (NOC)</div>
+        <ul class="clean-list">
+          <li>Memelihara <em>network availability</em> menggunakan <em>monitoring tool</em> <strong>The Dude</strong> untuk menjaga performa layanan pelanggan.</li>
+          <li>Melakukan <strong>Root Cause Analysis (RCA)</strong> serta <em>hardware/software troubleshooting</em> (<em>router</em>, <em>switch</em>, <strong>MikroTik</strong>) guna meminimalkan <em>downtime</em>.</li>
+          <li>Mendokumentasikan laporan <strong>Reason for Outage (RFO)</strong> untuk insiden mayor sesuai target <strong>SLA</strong> perusahaan.</li>
+          <li>Berkoordinasi dengan tim internal dan vendor eksternal dalam <em>outage escalation</em> serta konfigurasi dasar untuk <em>new service activation</em>.</li>
         </ul>
-      </div>
+      </article>
     </section>
 
+    <!-- KEAHLIAN TEKNIS -->
     <section>
-      <h2>Keahlian Teknis</h2>
-      <ul class="tight-list">
-        <li><strong>Operasional Keamanan &amp; Deteksi:</strong> SIEM Monitoring &amp; Analysis (IBM QRadar, Wazuh), Incident Response (SOC L1/L2 Escalation), Log Analysis &amp; Forensics (Sysmon Event ID), Threat Detection, MITRE ATT&amp;CK, Atomic Red Team, Static &amp; Dynamic Malware Analysis, Threat Intelligence (TTP &amp; IOC).</li>
-        <li><strong>Kerentanan &amp; Tata Kelola:</strong> Vulnerability Assessment, Vulnerability &amp; Patch Management, API Security (OWASP API Top 10), Responsible Disclosure, Pentest Project Management, Technical Security Reporting, Quality Assurance (QA), SLA Delivery.</li>
-        <li><strong>Jaringan &amp; Infrastruktur:</strong> Network Operations (NOC), Root Cause Analysis (RCA), RFO Reporting, MikroTik, Konfigurasi Router &amp; Switch, The Dude, Packet Tracer, Fiber Optic Splicing.</li>
-        <li><strong>Tools &amp; Lingkungan:</strong> Kali Linux, PowerShell, Windows Event Viewer, Sysmon, VirtualBox, VMware, MobaXterm, Microsoft Office.</li>
-        <li><strong>Kompetensi Pendukung:</strong> Kepemimpinan Tim, Manajemen Pemangku Kepentingan, Komunikasi Lintas Tim, Pemecahan Masalah, Manajemen Waktu.</li>
+      <h2 class="section-title">Keahlian Teknis</h2>
+      <ul class="skills-list">
+        <li><strong>Security Operations &amp; Threat Detection:</strong> <em>SIEM Monitoring &amp; Analysis</em> (IBM QRadar, Wazuh), <em>Incident Response</em> (SOC L1/L2 Escalation), <em>Alert Triage</em>, <em>Log Analysis &amp; Forensics</em> (Sysmon Event ID), <em>Threat Detection</em>, MITRE ATT&amp;CK, Atomic Red Team, <em>Static &amp; Dynamic Malware Analysis</em>, <em>Threat Intelligence</em> (TTP &amp; IOC).</li>
+        <li><strong>Vulnerability Management &amp; Governance:</strong> <em>Vulnerability Assessment</em>, <em>Vulnerability &amp; Patch Management</em>, <em>API Security</em> (OWASP API Top 10), <em>Responsible Disclosure</em>, <em>Pentest Project Management</em>, <em>Technical Security Reporting</em>, <em>Quality Assurance (QA Checklist)</em>, <em>Risk Scoring</em>, <em>SLA Delivery</em>.</li>
+        <li><strong>Network &amp; Infrastructure:</strong> <em>Network Operations (NOC)</em>, <em>Root Cause Analysis (RCA)</em>, <em>RFO Reporting</em>, MikroTik, <em>Router &amp; Switch Configuration</em>, The Dude, Packet Tracer, <em>Fiber Optic Splicing</em>.</li>
+        <li><strong>Tools &amp; Environment:</strong> Kali Linux, PowerShell, Windows Event Viewer, Sysmon, VirtualBox, VMware, MobaXterm, Microsoft Office.</li>
+        <li><strong>Core Skills:</strong> <em>Team Leadership</em>, <em>Stakeholder Management</em>, <em>Cross-Functional Communication</em>, <em>Troubleshooting</em>, <em>Time Management</em>.</li>
       </ul>
     </section>
 
+    <!-- PROYEK & PUBLIKASI -->
     <section>
-      <h2>Proyek &amp; Publikasi</h2>
-      <div class="entry">
-        <div class="entry-head">
-          <span>MITRE ATT&amp;CK T1082 — System Information Discovery</span>
-          <span class="meta-right">Jul 2025</span>
+      <h2 class="section-title">Proyek &amp; Publikasi</h2>
+
+      <article class="item">
+        <div class="item-header">
+          <div class="item-org">MITRE ATT&amp;CK T1082 – System Information Discovery</div>
+          <div class="item-meta">Jul 2025</div>
         </div>
-        <div class="entry-sub"><span>Publikasi Medium — PT Cynnex Integrasi Solusi (medium.com/cynnex/t1082-system-information-discovery-906976e75338)</span></div>
-        <p>Mensimulasikan teknik Living off the Land dengan Invoke-AtomicTest T1082 (systeminfo dan registry query) serta memvalidasi telemetry pada Sysmon Event ID 1 untuk membedakan aktivitas sysadmin sah dengan reconnaissance.</p>
-      </div>
-      <div class="entry">
-        <div class="entry-head">
-          <span>Responsible Disclosure — Diskominfo Provinsi Jawa Barat</span>
-          <span class="meta-right">Okt – Des 2025</span>
+        <div class="item-sub">
+          Publikasi Medium PT Cynnex Integrasi Solusi
+          (<a href="https://medium.com/cynnex/t1082-system-information-discovery-906976e75338" target="_blank" rel="noopener">medium.com/cynnex/t1082-system-information-discovery-906976e75338</a>)
         </div>
-        <div class="entry-sub"><span>JabarProv-CSIRT</span></div>
-        <p>Mengidentifikasi kerentanan pada subdomain jabarprov.go.id, menyusun Proof of Concept (PoC) non-intrusif, dan berkoordinasi dengan tim CSIRT hingga tahap patching.</p>
-      </div>
+        <ul class="clean-list">
+          <li>Mensimulasikan teknik <em>Living off the Land</em> menggunakan <code>Invoke-AtomicTest T1082</code> (<code>systeminfo</code> dan <em>registry query</em>) serta memvalidasi <em>telemetry log</em> pada <strong>Sysmon Event ID 1 (Process Create)</strong>.</li>
+          <li>Menganalisis alur <em>parent-child process</em> (<code>powershell.exe</code> dan <code>cmd.exe</code>) untuk membedakan <em>legitimate sysadmin activity</em> dengan <em>reconnaissance</em> serta merancang <em>detection rule</em> yang minim <em>false positive</em>.</li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-header">
+          <div class="item-org">Responsible Disclosure – Diskominfo Provinsi Jawa Barat / JabarProv-CSIRT</div>
+          <div class="item-meta">Okt – Des 2025</div>
+        </div>
+        <ul class="clean-list">
+          <li>Melakukan <em>web vulnerability assessment</em> pada subdomain <code>jabarprov.go.id</code>, menyusun <em>non-intrusive Proof of Concept (PoC)</em>, dan berkoordinasi secara konstruktif dengan tim <strong>CSIRT</strong> hingga tahap <em>patching</em>.</li>
+        </ul>
+      </article>
     </section>
 
+    <!-- SERTIFIKASI & PENGHARGAAN -->
     <section>
-      <h2>Sertifikasi &amp; Penghargaan</h2>
-      <ul class="tight-list">
-        <li><strong>Certified Ethical Hacker (CEH) v13</strong> — EC-Council | Mei 2026 | ID: ECC0281459736</li>
-        <li><strong>Certified Cyber Security Analyst (C3SA)</strong> — CyberWarFare Labs | Okt 2026 | ID: 6add8452b9f5a5dba8e5811b</li>
-        <li><strong>Intermediate Malware Analysis</strong> — Red Team Leaders | Apr 2026 | ID: 74c79895b06da3cc</li>
-        <li><strong>APISec Certified Practitioner (ACP)</strong> — APIsec University | Mei 2025</li>
-        <li><strong>Sertifikat Apresiasi Responsible Disclosure</strong> — Diskominfo Provinsi Jawa Barat (No. 6551/KOM.03.05/DISKOMINFO, BSrE BSSN) | Des 2025</li>
-        <li><strong>Tusk Infostealer Blue Team Lab</strong> — CyberDefenders | Selesai 100% (9/9)</li>
+      <h2 class="section-title">Sertifikasi &amp; Penghargaan</h2>
+      <ul class="compact-list">
+        <li><strong>Certified Ethical Hacker (CEH) v13</strong> – EC-Council &nbsp;|&nbsp; Mei 2026 &nbsp;|&nbsp; ID: <code>ECC0281459736</code></li>
+        <li><strong>Certified Cyber Security Analyst (C3SA)</strong> – CyberWarFare Labs &nbsp;|&nbsp; Okt 2026 &nbsp;|&nbsp; ID: <code>6add8452b9f5a5dba8e5811b</code></li>
+        <li><strong>Intermediate Malware Analysis</strong> – Red Team Leaders &nbsp;|&nbsp; Apr 2026 &nbsp;|&nbsp; ID: <code>74c79895b06da3cc</code></li>
+        <li><strong>APISec Certified Practitioner (ACP)</strong> – APIsec University &nbsp;|&nbsp; Mei 2025</li>
+        <li><strong>Sertifikat Apresiasi Responsible Disclosure</strong> – Diskominfo Provinsi Jawa Barat (No. <code>6551/KOM.03.05/DISKOMINFO</code>, BSrE BSSN) &nbsp;|&nbsp; Des 2025</li>
+        <li><strong>Tusk Infostealer Blue Team Lab</strong> – CyberDefenders &nbsp;|&nbsp; Selesai 100% (9/9)</li>
       </ul>
     </section>
 
+    <!-- PELATIHAN -->
     <section>
-      <h2>Pelatihan</h2>
-      <ul class="tight-list">
-        <li><strong>Training on Vulnerability and Patch Management</strong> — PT Cywa Informatika Algoritma | Apr 2025</li>
-        <li><strong>Cyber Warriors Bootcamp (Pentest+, CySA+, Network+, Wazuh SIEM)</strong> — PT SysTech Global Informasi &amp; Infra Digital Foundation | Jan 2022 – Jun 2022</li>
-        <li><strong>Cyber Security Training (CompTIA Security+, CompTIA Linux+)</strong> — PT SysTech Global Informasi &amp; Infra Digital Foundation | Jun 2021 – Sep 2021</li>
+      <h2 class="section-title">Pelatihan</h2>
+      <ul class="compact-list">
+        <li><strong>Training on Vulnerability and Patch Management</strong> – PT Cywa Informatika Algoritma &nbsp;|&nbsp; Apr 2025</li>
+        <li><strong>Cyber Warriors Bootcamp</strong> (Pentest+, CySA+, Network+, Wazuh SIEM) – PT SysTech Global Informasi &amp; Infra Digital Foundation &nbsp;|&nbsp; Jan 2022 – Jun 2022</li>
+        <li><strong>Cyber Security Training</strong> (CompTIA Security+, CompTIA Linux+) – PT SysTech Global Informasi &amp; Infra Digital Foundation &nbsp;|&nbsp; Jun 2021 – Sep 2021</li>
       </ul>
     </section>
 
+    <!-- PENDIDIKAN -->
     <section>
-      <h2>Pendidikan</h2>
-      <div class="entry">
-        <div class="entry-head">
-          <span>Universitas Pamulang — S1 Sistem Informasi</span>
-          <span class="meta-right">Agu 2026 – Sekarang</span>
-        </div>
+      <h2 class="section-title">Pendidikan</h2>
+      <div class="edu-row">
+        <div><span class="edu-school">Universitas Pamulang</span> — <span class="edu-major">S1 Sistem Informasi</span></div>
+        <div class="edu-date">Agu 2026 – Sekarang</div>
       </div>
-      <div class="entry">
-        <div class="entry-head">
-          <span>SMKN 1 Patrol — Teknik Komputer dan Jaringan</span>
-          <span class="meta-right">Jul 2019 – Jul 2022</span>
-        </div>
+      <div class="edu-row">
+        <div><span class="edu-school">SMKN 1 Patrol</span> — <span class="edu-major">Teknik Komputer dan Jaringan</span></div>
+        <div class="edu-date">Jul 2019 – Jul 2022</div>
       </div>
     </section>
   </main>
+
 </body>
 </html>
