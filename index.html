@@ -22,825 +22,152 @@
 
   <style>
     /* ===== VARIABEL & RESET ===== */
-    :root {
-      --bg-main: #0b1120;
-      --bg-alt: #0f172a;
-      --bg-card: #111c33;
-      --border-color: #1e293b;
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
-      --emerald: #10b981;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      line-height: 1.65;
-      color: var(--text-primary);
-      background-color: var(--bg-main);
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    code {
-      background: rgba(56, 189, 248, 0.12);
-      color: #7dd3fc;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-family: Consolas, 'Courier New', monospace;
-      font-size: 0.85em;
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    :root { --bg-main: #0b1120; --bg-alt: #0f172a; --bg-card: #111c33; --border-color: #1e293b; --text-primary: #f1f5f9; --text-secondary: #94a3b8; --accent: #38bdf8; --accent-hover: #0ea5e9; --emerald: #10b981; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; line-height: 1.65; color: var(--text-primary); background-color: var(--bg-main); }
+    a { color: var(--accent); text-decoration: none; transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease; }
+    code { background: rgba(56, 189, 248, 0.12); color: #7dd3fc; padding: 2px 6px; border-radius: 4px; font-family: Consolas, 'Courier New', monospace; font-size: 0.85em; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
     /* ===== NAVBAR ===== */
-    .navbar {
-      background: rgba(11, 17, 32, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-color);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .nav-container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-shrink: 0;
-    }
-
-    .nav-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #6ee7b7;
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      user-select: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
-    }
-
-    .nav-status .dot {
-      width: 8px;
-      height: 8px;
-      background: var(--emerald);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--emerald);
-      flex-shrink: 0;
-    }
-
-    .nav-links {
-      list-style: none;
-      display: flex;
-      gap: 22px;
-    }
-
-    .nav-links a {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      font-weight: 500;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    .lang-switch {
-      display: inline-flex;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
-    }
-
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-secondary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .lang-btn:hover {
-      color: var(--text-primary);
-    }
-
-    .lang-btn.active {
-      background: var(--accent);
-      color: #0b1120;
-    }
-
-    .menu-toggle {
-      display: none;
-      background: none;
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      font-size: 1.25rem;
-      padding: 4px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      line-height: 1.2;
-    }
+    .navbar { background: rgba(11, 17, 32, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 100; }
+    .nav-container { max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .nav-right { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+    .nav-status { display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: #6ee7b7; padding: 5px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; user-select: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .nav-status .dot { width: 8px; height: 8px; background: var(--emerald); border-radius: 50%; box-shadow: 0 0 8px var(--emerald); flex-shrink: 0; }
+    .nav-links { list-style: none; display: flex; gap: 22px; }
+    .nav-links a { color: var(--text-secondary); font-size: 0.95rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); }
+    .lang-switch { display: inline-flex; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 999px; padding: 3px; gap: 2px; }
+    .lang-btn { background: transparent; border: none; color: var(--text-secondary); font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+    .lang-btn:hover { color: var(--text-primary); }
+    .lang-btn.active { background: var(--accent); color: #0b1120; }
+    .menu-toggle { display: none; background: none; border: 1px solid var(--border-color); color: var(--text-primary); font-size: 1.25rem; padding: 4px 10px; border-radius: 6px; cursor: pointer; line-height: 1.2; }
 
     /* ===== HERO / BERANDA ===== */
-    .hero {
-      padding: 80px 0 70px;
-      text-align: center;
-      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.13), transparent 60%);
-    }
-
-    .hero-content {
-      max-width: 780px;
-    }
-
-    .foto-profil {
-      display: block;
-      width: 158px;
-      height: 158px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center 12%;
-      background-color: #ffffff;
-      border: 3px solid var(--accent);
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.28);
-      margin: 0 auto 20px;
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.32);
-      color: #6ee7b7;
-      padding: 6px 15px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      margin-bottom: 18px;
-    }
-
-    .status-badge .dot {
-      width: 8px;
-      height: 8px;
-      background: var(--emerald);
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .hero h1 {
-      font-size: 2.3rem;
-      line-height: 1.25;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 span {
-      color: var(--accent);
-    }
-
-    .tagline {
-      color: var(--text-secondary);
-      font-size: 1.04rem;
-      margin-bottom: 14px;
-    }
-
-    .hero-meta {
-      color: #cbd5e1;
-      font-size: 0.88rem;
-      margin-bottom: 26px;
-    }
-
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 11px 24px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #0b1120;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      color: #0b1120;
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      background: var(--bg-card);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    .hero { padding: 80px 0 70px; text-align: center; background: radial-gradient(circle at top, rgba(56, 189, 248, 0.13), transparent 60%); }
+    .hero-content { max-width: 780px; }
+    .foto-profil { display: block; width: 158px; height: 158px; border-radius: 50%; object-fit: cover; object-position: center 12%; background-color: #ffffff; border: 3px solid var(--accent); box-shadow: 0 0 28px rgba(56, 189, 248, 0.28); margin: 0 auto 20px; }
+    .status-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.32); color: #6ee7b7; padding: 6px 15px; border-radius: 999px; font-size: 0.85rem; margin-bottom: 18px; }
+    .status-badge .dot { width: 8px; height: 8px; background: var(--emerald); border-radius: 50%; flex-shrink: 0; }
+    .hero h1 { font-size: 2.3rem; line-height: 1.25; margin-bottom: 14px; }
+    .hero h1 span { color: var(--accent); }
+    .tagline { color: var(--text-secondary); font-size: 1.04rem; margin-bottom: 14px; }
+    .hero-meta { color: #cbd5e1; font-size: 0.88rem; margin-bottom: 26px; }
+    .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 11px 24px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; }
+    .btn-primary { background: var(--accent); color: #0b1120; }
+    .btn-primary:hover { background: var(--accent-hover); color: #0b1120; }
+    .btn-outline { border: 1px solid var(--border-color); color: var(--text-primary); background: var(--bg-card); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
     /* ===== SECTION UMUM ===== */
-    .section {
-      padding: 72px 0;
-      scroll-margin-top: 64px;
-    }
-
-    .section-alt {
-      background-color: var(--bg-alt);
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .section-title {
-      font-size: 1.75rem;
-      margin-bottom: 12px;
-      border-left: 4px solid var(--accent);
-      padding-left: 14px;
-    }
-
-    .section-subtitle {
-      color: var(--text-secondary);
-      margin-bottom: 32px;
-      max-width: 720px;
-    }
-
-    .sub-heading {
-      font-size: 1.15rem;
-      margin-bottom: 14px;
-      color: var(--text-primary);
-    }
+    .section { padding: 72px 0; scroll-margin-top: 64px; }
+    .section-alt { background-color: var(--bg-alt); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+    .section-title { font-size: 1.75rem; margin-bottom: 12px; border-left: 4px solid var(--accent); padding-left: 14px; }
+    .section-subtitle { color: var(--text-secondary); margin-bottom: 32px; max-width: 720px; }
+    .sub-heading { font-size: 1.15rem; margin-bottom: 14px; color: var(--text-primary); }
 
     /* ===== TENTANG & KEAHLIAN ===== */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 32px;
-      margin-top: 24px;
-    }
-
-    .about-text p {
-      color: var(--text-secondary);
-      margin-bottom: 14px;
-    }
-
-    .about-text strong {
-      color: var(--text-primary);
-    }
-
-    .skills-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 22px;
-    }
-
-    .skills-box h3 {
-      font-size: 1.05rem;
-      margin-bottom: 14px;
-    }
-
-    .skills-list {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-    }
-
-    .skills-list li {
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: #7dd3fc;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-    }
+    .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; margin-top: 24px; }
+    .about-text p { color: var(--text-secondary); margin-bottom: 14px; }
+    .about-text strong { color: var(--text-primary); }
+    .skills-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 22px; }
+    .skills-box h3 { font-size: 1.05rem; margin-bottom: 14px; }
+    .skills-list { list-style: none; display: flex; flex-wrap: wrap; gap: 9px; }
+    .skills-list li { background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); color: #7dd3fc; padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; }
 
     /* ===== RINGKASAN PENGALAMAN & PENDIDIKAN ===== */
-    .experience-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 32px;
-    }
-
-    .exp-item,
-    .edu-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 18px;
-    }
-
-    .exp-year {
-      display: inline-block;
-      font-size: 0.78rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .exp-item h4,
-    .edu-item h4 {
-      font-size: 0.98rem;
-      margin-bottom: 6px;
-    }
-
-    .exp-item p,
-    .edu-item p {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-    }
-
-    .education-block {
-      margin-top: 28px;
-    }
-
-    .edu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
+    .experience-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 32px; }
+    .exp-item, .edu-item { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 18px; }
+    .exp-year { display: inline-block; font-size: 0.78rem; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+    .exp-item h4, .edu-item h4 { font-size: 0.98rem; margin-bottom: 6px; }
+    .exp-item p, .edu-item p { font-size: 0.86rem; color: var(--text-secondary); }
+    .education-block { margin-top: 28px; }
+    .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 
     /* ===== PROYEK / KARYA ===== */
-    .grid-proyek {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-    }
-
-    .card-media {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      background: #0b1120;
-      border-bottom: 1px solid var(--border-color);
-      overflow: hidden;
-    }
-
-    .card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-
-    .zoomable {
-      cursor: zoom-in;
-      transition: transform 0.25s ease;
-    }
-
-    .zoomable:hover {
-      transform: scale(1.03);
-    }
-
-    .zoom-hint {
-      position: absolute;
-      right: 10px;
-      bottom: 10px;
-      background: rgba(11, 17, 32, 0.82);
-      color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 6px;
-      pointer-events: none;
-    }
-
-    .card-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .card-tag {
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--emerald);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .card h3 {
-      font-size: 1.12rem;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      font-size: 0.91rem;
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-    }
-
-    .tools {
-      font-size: 0.85rem !important;
-      color: var(--text-primary) !important;
-    }
-
-    .refleksi {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      background: rgba(15, 23, 42, 0.85);
-      border-left: 3px solid var(--accent);
-      padding: 12px;
-      border-radius: 6px;
-      margin-bottom: 16px;
-      flex-grow: 1;
-    }
-
-    .btn-link {
-      font-weight: 600;
-      font-size: 0.9rem;
-      align-self: flex-start;
-      margin-top: auto;
-    }
-
-    .btn-link:hover {
-      color: #7dd3fc;
-    }
+    .grid-proyek { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s ease, border-color 0.2s ease; }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .card-media { position: relative; aspect-ratio: 16 / 9; background: #0b1120; border-bottom: 1px solid var(--border-color); overflow: hidden; }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .zoomable { cursor: zoom-in; transition: transform 0.25s ease; }
+    .zoomable:hover { transform: scale(1.03); }
+    .zoom-hint { position: absolute; right: 10px; bottom: 10px; background: rgba(11, 17, 32, 0.82); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.35); font-size: 0.72rem; padding: 3px 8px; border-radius: 6px; pointer-events: none; }
+    .card-body { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+    .card-tag { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--emerald); font-weight: 700; margin-bottom: 8px; }
+    .card h3 { font-size: 1.12rem; margin-bottom: 10px; }
+    .card p { font-size: 0.91rem; color: var(--text-secondary); margin-bottom: 12px; }
+    .tools { font-size: 0.85rem !important; color: var(--text-primary) !important; }
+    .refleksi { font-size: 0.85rem; color: #cbd5e1; background: rgba(15, 23, 42, 0.85); border-left: 3px solid var(--accent); padding: 12px; border-radius: 6px; margin-bottom: 16px; flex-grow: 1; }
+    .btn-link { font-weight: 600; font-size: 0.9rem; align-self: flex-start; margin-top: auto; }
+    .btn-link:hover { color: #7dd3fc; }
 
     /* ===== SERTIFIKASI SHOWCASE ===== */
-    .cert-showcase {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 24px;
-      margin-bottom: 24px;
-    }
-
-    .cert-feature-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.2s ease;
-    }
-
-    .cert-feature-card:hover {
-      border-color: var(--accent);
-    }
-
-    .cert-img-wrap {
-      position: relative;
-      background: #070b14;
-      border-bottom: 1px solid var(--border-color);
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 240px;
-      overflow: hidden;
-    }
-
-    .cert-img-wrap img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      border-radius: 6px;
-    }
-
-    .cert-feature-info {
-      padding: 20px;
-    }
-
-    .cert-feature-info h3 {
-      font-size: 1.12rem;
-      margin-bottom: 8px;
-    }
-
-    .cert-feature-info p {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      margin-bottom: 14px;
-    }
-
-    .cert-meta {
-      list-style: none;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 10px 12px;
-    }
-
-    .cert-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 18px;
-    }
-
-    .cert-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .cert-issuer {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .cert-card h3 {
-      font-size: 0.98rem;
-      margin-bottom: 8px;
-    }
-
-    .cert-card p {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      margin-bottom: 14px;
-      flex-grow: 1;
-    }
+    .cert-showcase { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-bottom: 24px; }
+    .cert-feature-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.2s ease; }
+    .cert-feature-card:hover { border-color: var(--accent); }
+    .cert-img-wrap { position: relative; background: #070b14; border-bottom: 1px solid var(--border-color); padding: 12px; display: flex; align-items: center; justify-content: center; height: 240px; overflow: hidden; }
+    .cert-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+    .cert-feature-info { padding: 20px; }
+    .cert-feature-info h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .cert-feature-info p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 14px; }
+    .cert-meta { list-style: none; font-size: 0.84rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 4px; background: rgba(15, 23, 42, 0.75); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 12px; }
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .cert-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; }
+    .cert-issuer { display: inline-block; font-size: 0.76rem; font-weight: 700; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; }
+    .cert-card h3 { font-size: 0.98rem; margin-bottom: 8px; }
+    .cert-card p { font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 14px; flex-grow: 1; }
 
     /* ===== KONTAK & FOOTER ===== */
-    .contact-desc {
-      color: var(--text-secondary);
-      margin: 14px 0 26px;
-      max-width: 620px;
-    }
-
-    .contact-links {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .contact-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: border-color 0.2s ease;
-    }
-
-    .contact-item strong {
-      color: var(--text-primary);
-      font-size: 0.95rem;
-    }
-
-    .contact-item span,
-    .contact-item a {
-      color: var(--accent);
-      font-size: 0.86rem;
-      word-break: break-word;
-    }
-
-    .contact-item:hover {
-      border-color: var(--accent);
-    }
-
-    .contact-email-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .copy-email-btn {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .copy-email-btn:hover {
-      background: rgba(56, 189, 248, 0.22);
-    }
-
-    .copy-email-btn.copied {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(16, 185, 129, 0.5);
-      color: #6ee7b7;
-    }
-
-    footer {
-      text-align: center;
-      padding: 24px 20px;
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      border-top: 1px solid var(--border-color);
-    }
+    .contact-desc { color: var(--text-secondary); margin: 14px 0 26px; max-width: 620px; }
+    .contact-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .contact-item { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.2s ease; }
+    .contact-item strong { color: var(--text-primary); font-size: 0.95rem; }
+    .contact-item span, .contact-item a { color: var(--accent); font-size: 0.86rem; word-break: break-word; }
+    .contact-item:hover { border-color: var(--accent); }
+    .contact-email-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .copy-email-btn { background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc; font-size: 0.74rem; font-weight: 600; padding: 3px 10px; border-radius: 6px; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+    .copy-email-btn:hover { background: rgba(56, 189, 248, 0.22); }
+    .copy-email-btn.copied { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+    footer { text-align: center; padding: 24px 20px; font-size: 0.86rem; color: var(--text-secondary); border-top: 1px solid var(--border-color); }
 
     /* ===== LIGHTBOX MODAL ===== */
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 8, 18, 0.92);
-      backdrop-filter: blur(6px);
-      z-index: 999;
-      padding: 24px;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox img {
-      max-width: 92vw;
-      max-height: 80vh;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
-    }
-
-    .lightbox p {
-      color: #cbd5e1;
-      font-size: 0.9rem;
-      text-align: center;
-      max-width: 720px;
-    }
-
-    .lightbox-close {
-      position: absolute;
-      top: 18px;
-      right: 26px;
-      background: none;
-      border: none;
-      color: #f8fafc;
-      font-size: 2.2rem;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .lightbox-close:hover {
-      color: var(--accent);
-    }
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(5, 8, 18, 0.92); backdrop-filter: blur(6px); z-index: 999; padding: 24px; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 80vh; border-radius: 10px; border: 1px solid var(--border-color); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6); }
+    .lightbox p { color: #cbd5e1; font-size: 0.9rem; text-align: center; max-width: 720px; }
+    .lightbox-close { position: absolute; top: 18px; right: 26px; background: none; border: none; color: #f8fafc; font-size: 2.2rem; cursor: pointer; line-height: 1; }
+    .lightbox-close:hover { color: var(--accent); }
 
     /* ===== ANIMASI SCROLL ===== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* ===== RESPONSIF TABLET & MOBILE ===== */
-    @media (max-width: 1024px) {
-      .grid-proyek {
-        grid-template-columns: 1fr;
-      }
-    }
-
+    @media (max-width: 1024px) { .grid-proyek { grid-template-columns: 1fr; } }
     @media (max-width: 768px) {
-      .menu-toggle {
-        display: block;
-      }
-
-      .nav-status {
-        font-size: 0.72rem;
-        padding: 4px 10px;
-      }
-
-      .nav-right {
-        gap: 8px;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: #0f172a;
-        border-bottom: 1px solid var(--border-color);
-        flex-direction: column;
-        padding: 16px 20px;
-        gap: 14px;
-      }
-
-      .nav-links.active {
-        display: flex;
-      }
-
-      .hero {
-        padding: 56px 0 48px;
-      }
-
-      .hero h1 {
-        font-size: 1.75rem;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .cert-img-wrap {
-        height: 200px;
-      }
+      .menu-toggle { display: block; }
+      .nav-status { font-size: 0.72rem; padding: 4px 10px; }
+      .nav-right { gap: 8px; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #0f172a; border-bottom: 1px solid var(--border-color); flex-direction: column; padding: 16px 20px; gap: 14px; }
+      .nav-links.active { display: flex; }
+      .hero { padding: 56px 0 48px; }
+      .hero h1 { font-size: 1.75rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .cert-img-wrap { height: 200px; }
     }
-
     @media (max-width: 420px) {
-      .nav-container {
-        padding: 12px 14px;
-        gap: 8px;
-      }
-
-      .nav-status {
-        font-size: 0.68rem;
-        padding: 4px 8px;
-      }
-
-      .lang-btn {
-        font-size: 0.72rem;
-        padding: 3px 8px;
-      }
+      .nav-container { padding: 12px 14px; gap: 8px; }
+      .nav-status { font-size: 0.68rem; padding: 4px 8px; }
+      .lang-btn { font-size: 0.72rem; padding: 3px 8px; }
     }
   </style>
 </head>
 <body>
+
   <!-- ===== NAVBAR ===== -->
   <nav class="navbar">
     <div class="nav-container">
@@ -848,7 +175,6 @@
         <span class="dot"></span>
         <span data-i18n="nav.status">Available for Collaboration</span>
       </div>
-
       <div class="nav-right">
         <ul class="nav-links" id="navLinks">
           <li><a href="#beranda" data-i18n="nav.home">Beranda</a></li>
@@ -857,12 +183,10 @@
           <li><a href="#sertifikasi" data-i18n="nav.certs">Sertifikasi</a></li>
           <li><a href="#kontak" data-i18n="nav.contact">Kontak</a></li>
         </ul>
-
         <div class="lang-switch" role="group" aria-label="Pilih Bahasa / Language Switcher">
           <button type="button" class="lang-btn active" data-lang="id" aria-pressed="true">ID</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
-
         <button type="button" class="menu-toggle" id="menuToggle" data-i18n-aria="menu.aria" aria-label="Buka menu navigasi">☰</button>
       </div>
     </div>
@@ -871,12 +195,7 @@
   <!-- ===== BERANDA / HERO ===== -->
   <header class="hero" id="beranda">
     <div class="container hero-content">
-      <img
-        src="foto-profil.jpg"
-        alt="Foto Profil Franda Teungku Mandella"
-        class="foto-profil"
-        onerror="this.onerror=null;this.src='https://placehold.co/400x400/111827/38bdf8?text=FTM';"
-      />
+      <img src="foto-profil.jpg" alt="Foto Profil Franda Teungku Mandella" class="foto-profil" onerror="this.onerror=null;this.src='https://placehold.co/400x400/111827/38bdf8?text=FTM';" />
       <div class="status-badge">
         <span class="dot"></span>
         <span data-i18n="hero.badge">Cyber Security Analyst • CEH v13 • S1 Sistem Informasi</span>
@@ -889,12 +208,7 @@
       <div class="hero-actions">
         <a href="#proyek" class="btn btn-primary" data-i18n="hero.btnProjects">Lihat Studi Kasus</a>
         <a href="#sertifikasi" class="btn btn-outline" data-i18n="hero.btnCerts">Lihat Sertifikasi</a>
-        <a
-          id="downloadCvBtn"
-          href="CV_Franda_ID.pdf?v=2026-12"
-          download="CV_Franda_Teungku_Mandella_ID.pdf"
-          class="btn btn-outline"
-        >Download CV (ID)</a>
+        <a id="downloadCvBtn" href="CV_Franda_ID.pdf?v=2026-12-31" download="CV_Franda_Teungku_Mandella_ID.pdf" class="btn btn-outline">Download CV (ID)</a>
       </div>
     </div>
   </header>
@@ -912,7 +226,6 @@
             Terbiasa bekerja dengan SIEM (QRadar &amp; Wazuh), <em>log analysis</em>, dan simulasi <em>adversary</em>, sekaligus menjembatani temuan teknis dengan kebutuhan bisnis agar proses remediasi berjalan jelas dan terukur.
           </p>
         </div>
-
         <div class="skills-box">
           <h3 data-i18n="about.skillsTitle">Keahlian Utama</h3>
           <ul class="skills-list">
@@ -933,7 +246,7 @@
         <div class="exp-item">
           <span class="exp-year" data-i18n="exp1.year">Jan 2026 – Sekarang</span>
           <h4>PT Sigma Cipta Caraka (Telkomsigma)</h4>
-          <p data-i18n="exp1.desc">Associate Operation Team – Infrastructure, Cloud &amp; Cyber Security (sebelumnya Junior Cyber Security Analyst)</p>
+          <p data-i18n="exp1.desc">Associate Operation Team – Infrastructure, Cloud &amp; Cyber Security</p>
         </div>
         <div class="exp-item">
           <span class="exp-year" data-i18n="exp2.year">Jul 2025 – Jan 2026</span>
@@ -978,19 +291,11 @@
       <p class="section-subtitle" data-i18n-html="proj.subtitle">
         Tiga dokumentasi pilihan yang mencakup <em>Blue Team detection simulation</em>, <em>responsible disclosure</em>, dan <em>pentest project management</em>.
       </p>
-
       <div class="grid-proyek">
         <!-- Proyek 1: Medium T1082 -->
         <article class="card">
           <div class="card-media">
-            <img
-              src="proyek1-t1082.png"
-              alt="Simulasi Deteksi MITRE ATT&amp;CK T1082 di Medium"
-              class="zoomable"
-              data-caption-id="Publikasi Medium: T1082 — System Information Discovery (Atomic Red Team &amp; Sysmon Event ID 1)"
-              data-caption-en="Medium Publication: T1082 — System Information Discovery (Atomic Red Team &amp; Sysmon Event ID 1)"
-              onerror="this.onerror=null;this.src='https://placehold.co/800x480/0f172a/38bdf8?text=MITRE+ATT%26CK+T1082+%7C+Atomic+Red+Team';"
-            />
+            <img src="proyek1-t1082.png" alt="Simulasi Deteksi MITRE ATT&amp;CK T1082 di Medium" class="zoomable" data-caption-id="Publikasi Medium: T1082 — System Information Discovery (Atomic Red Team &amp; Sysmon Event ID 1)" data-caption-en="Medium Publication: T1082 — System Information Discovery (Atomic Red Team &amp; Sysmon Event ID 1)" onerror="this.onerror=null;this.src='https://placehold.co/800x480/0f172a/38bdf8?text=MITRE+ATT%26CK+T1082+%7C+Atomic+Red+Team';" />
             <span class="zoom-hint" data-i18n="proj.zoomHint">Klik untuk perbesar</span>
           </div>
           <div class="card-body">
@@ -1010,14 +315,7 @@
         <!-- Proyek 2: Responsible Disclosure CSIRT Jabar -->
         <article class="card">
           <div class="card-media">
-            <img
-              src="sertifikat-csirt.jpg"
-              alt="Sertifikat Apresiasi Diskominfo Jawa Barat / JabarProv-CSIRT"
-              class="zoomable"
-              data-caption-id="Sertifikat Apresiasi Diskominfo Provinsi Jawa Barat — No. 6551/KOM.03.05/DISKOMINFO (23 Desember 2025)"
-              data-caption-en="Certificate of Appreciation, Diskominfo West Java Province — No. 6551/KOM.03.05/DISKOMINFO (23 December 2025)"
-              onerror="this.onerror=null;this.src='https://placehold.co/800x480/0f172a/10b981?text=Sertifikat+JabarProv-CSIRT';"
-            />
+            <img src="sertifikat-csirt.jpg" alt="Sertifikat Apresiasi Diskominfo Jawa Barat / JabarProv-CSIRT" class="zoomable" data-caption-id="Sertifikat Apresiasi Diskominfo Provinsi Jawa Barat — No. 6551/KOM.03.05/DISKOMINFO (23 Desember 2025)" data-caption-en="Certificate of Appreciation, Diskominfo West Java Province — No. 6551/KOM.03.05/DISKOMINFO (23 December 2025)" onerror="this.onerror=null;this.src='https://placehold.co/800x480/0f172a/10b981?text=Sertifikat+JabarProv-CSIRT';" />
             <span class="zoom-hint" data-i18n="proj.zoomHint">Klik untuk perbesar</span>
           </div>
           <div class="card-body">
@@ -1037,14 +335,7 @@
         <!-- Proyek 3: Pentest PM & QA -->
         <article class="card">
           <div class="card-media">
-            <img
-              src="proyek3-pentest-qa.png"
-              alt="Alur Kerja End-to-End Pentest Project Management dan QA"
-              class="zoomable"
-              data-caption-id="Alur Kerja End-to-End Pentest Project Management &amp; Technical Report QA (Scoping → Execution → QA → Handover)"
-              data-caption-en="End-to-End Pentest Project Management &amp; Technical Report QA Workflow (Scoping → Execution → QA → Handover)"
-              onerror="this.onerror=null;this.src='https://placehold.co/800x480/0f172a/a78bfa?text=Scoping+%E2%86%92+Execution+%E2%86%92+QA+%E2%86%92+Handover';"
-            />
+            <img src="proyek3-pentest-qa.png" alt="Alur Kerja End-to-End Pentest Project Management dan QA" class="zoomable" data-caption-id="Alur Kerja End-to-End Pentest Project Management &amp; Technical Report QA (Scoping → Execution → QA → Handover)" data-caption-en="End-to-End Pentest Project Management &amp; Technical Report QA Workflow (Scoping → Execution → QA → Handover)" onerror="this.onerror=null;this.src='https://placehold.co/800x480/0f172a/a78bfa?text=Scoping+%E2%86%92+Execution+%E2%86%92+QA+%E2%86%92+Handover';" />
             <span class="zoom-hint" data-i18n="proj.zoomHint">Klik untuk perbesar</span>
           </div>
           <div class="card-body">
@@ -1076,14 +367,7 @@
       <div class="cert-showcase">
         <div class="cert-feature-card">
           <div class="cert-img-wrap">
-            <img
-              src="sertifikat-ceh.jpg"
-              alt="Sertifikat EC-Council Certified Ethical Hacker (CEH)"
-              class="zoomable"
-              data-caption-id="EC-Council Certified Ethical Hacker (CEH) — Cert No: ECC0281459736 | Issued: 08 Mei 2026"
-              data-caption-en="EC-Council Certified Ethical Hacker (CEH) — Cert No: ECC0281459736 | Issued: 08 May 2026"
-              onerror="this.onerror=null;this.src='https://placehold.co/650x498/0f172a/f59e0b?text=EC-Council+CEH+v13';"
-            />
+            <img src="sertifikat-ceh.jpg" alt="Sertifikat EC-Council Certified Ethical Hacker (CEH)" class="zoomable" data-caption-id="EC-Council Certified Ethical Hacker (CEH) — Cert No: ECC0281459736 | Issued: 08 Mei 2026" data-caption-en="EC-Council Certified Ethical Hacker (CEH) — Cert No: ECC0281459736 | Issued: 08 May 2026" onerror="this.onerror=null;this.src='https://placehold.co/650x498/0f172a/f59e0b?text=EC-Council+CEH+v13';" />
             <span class="zoom-hint" data-i18n="proj.zoomHint">Klik untuk perbesar</span>
           </div>
           <div class="cert-feature-info">
@@ -1102,14 +386,7 @@
 
         <div class="cert-feature-card">
           <div class="cert-img-wrap">
-            <img
-              src="sertifikat-csirt.jpg"
-              alt="Sertifikat Apresiasi Diskominfo Provinsi Jawa Barat"
-              class="zoomable"
-              data-caption-id="Sertifikat Apresiasi Diskominfo Jabar (JabarProv-CSIRT) — No. 6551/KOM.03.05/DISKOMINFO"
-              data-caption-en="Certificate of Appreciation, Diskominfo West Java (JabarProv-CSIRT) — No. 6551/KOM.03.05/DISKOMINFO"
-              onerror="this.onerror=null;this.src='https://placehold.co/800x525/0f172a/10b981?text=Diskominfo+Jabar+CSIRT';"
-            />
+            <img src="sertifikat-csirt.jpg" alt="Sertifikat Apresiasi Diskominfo Provinsi Jawa Barat" class="zoomable" data-caption-id="Sertifikat Apresiasi Diskominfo Jabar (JabarProv-CSIRT) — No. 6551/KOM.03.05/DISKOMINFO" data-caption-en="Certificate of Appreciation, Diskominfo West Java (JabarProv-CSIRT) — No. 6551/KOM.03.05/DISKOMINFO" onerror="this.onerror=null;this.src='https://placehold.co/800x525/0f172a/10b981?text=Diskominfo+Jabar+CSIRT';" />
             <span class="zoom-hint" data-i18n="proj.zoomHint">Klik untuk perbesar</span>
           </div>
           <div class="cert-feature-info">
@@ -1137,7 +414,6 @@
           </p>
           <a href="https://labs.cyberwarfare.live/credential/achievement/6add8452b9f5a5dba8e5811b" class="btn-link" target="_blank" rel="noopener noreferrer" data-i18n="cert3.cta">Verifikasi Kredensial →</a>
         </div>
-
         <div class="cert-card">
           <span class="cert-issuer" data-i18n="cert4.issuer">APIsec University • 11 Mei 2025</span>
           <h3>APISec Certified Practitioner (ACP)</h3>
@@ -1146,7 +422,6 @@
           </p>
           <a href="https://www.credly.com/users/franda-teungku-mandella" class="btn-link" target="_blank" rel="noopener noreferrer" data-i18n="cert4.cta">Lihat Badge di Credly →</a>
         </div>
-
         <div class="cert-card">
           <span class="cert-issuer" data-i18n="cert5.issuer">Red Team Leaders • 17 Apr 2026</span>
           <h3>Intermediate Malware Analysis</h3>
@@ -1155,7 +430,6 @@
           </p>
           <a href="https://courses.redteamleaders.com/completion/74c79895b06da3cc" class="btn-link" target="_blank" rel="noopener noreferrer" data-i18n="cert5.cta">Verifikasi Sertifikat →</a>
         </div>
-
         <div class="cert-card">
           <span class="cert-issuer">CyberDefenders • 100% Completed (9/9)</span>
           <h3>Tusk Infostealer Blue Team Lab</h3>
@@ -1175,7 +449,6 @@
       <p class="contact-desc" data-i18n-html="contact.desc">
         Hubungi saya secara langsung untuk diskusi seputar <em>SOC operations</em>, <em>threat detection</em>, <em>responsible disclosure</em>, maupun kolaborasi proyek IT dan <em>cybersecurity</em>.
       </p>
-
       <div class="contact-links">
         <div class="contact-item contact-item-email">
           <div class="contact-email-head">
@@ -1184,17 +457,14 @@
           </div>
           <a href="mailto:franda1722@gmail.com">franda1722@gmail.com</a>
         </div>
-
         <a href="https://www.linkedin.com/in/franda-teungku-mandella/" target="_blank" rel="noopener noreferrer" class="contact-item">
           <strong>LinkedIn</strong>
           <span>linkedin.com/in/franda-teungku-mandella</span>
         </a>
-
         <a href="https://github.com/MndelLa" target="_blank" rel="noopener noreferrer" class="contact-item">
           <strong>GitHub</strong>
           <span>github.com/MndelLa</span>
         </a>
-
         <a href="https://www.instagram.com/frnd_okee/" target="_blank" rel="noopener noreferrer" class="contact-item">
           <strong>Instagram</strong>
           <span>@frnd_okee</span>
@@ -1251,7 +521,7 @@
         'skill.7': 'Network Operations (NOC / RCA)',
         'skill.8': 'Technical Security Reporting',
         'exp1.year': 'Jan 2026 – Sekarang',
-        'exp1.desc': 'Associate Operation Team – Infrastructure, Cloud & Cyber Security (sebelumnya Junior Cyber Security Analyst)',
+        'exp1.desc': 'Associate Operation Team – Infrastructure, Cloud & Cyber Security',
         'exp2.year': 'Jul 2025 – Jan 2026',
         'exp2.desc': 'Project Manager — End-to-end pentest project management & QA technical report',
         'exp3.year': 'Nov 2023 – Jul 2025',
@@ -1309,11 +579,7 @@
         copyLabel: 'Salin',
         copiedLabel: 'Tersalin!',
         footerText: (year) => `&copy; ${year} Franda Teungku Mandella. Dibuat dengan HTML, CSS &amp; JavaScript.`,
-        cv: {
-          href: 'CV_Franda_ID.pdf?v=2026-12',
-          file: 'CV_Franda_Teungku_Mandella_ID.pdf',
-          label: 'Download CV (ID)'
-        }
+        cv: { href: 'CV_Franda_ID.pdf?v=2026-12-31', file: 'CV_Franda_Teungku_Mandella_ID.pdf', label: 'Download CV (ID)' }
       },
       en: {
         docTitle: 'Franda Teungku Mandella | Cyber Security Portfolio',
@@ -1346,7 +612,7 @@
         'skill.7': 'Network Operations (NOC / RCA)',
         'skill.8': 'Technical Security Reporting',
         'exp1.year': 'Jan 2026 – Present',
-        'exp1.desc': 'Associate Operation Team – Infrastructure, Cloud & Cyber Security (previously Junior Cyber Security Analyst)',
+        'exp1.desc': 'Associate Operation Team – Infrastructure, Cloud & Cyber Security',
         'exp2.year': 'Jul 2025 – Jan 2026',
         'exp2.desc': 'Project Manager — End-to-end pentest project management & technical report QA',
         'exp3.year': 'Nov 2023 – Jul 2025',
@@ -1404,11 +670,7 @@
         copyLabel: 'Copy',
         copiedLabel: 'Copied!',
         footerText: (year) => `&copy; ${year} Franda Teungku Mandella. Built with HTML, CSS &amp; JavaScript.`,
-        cv: {
-          href: 'CV_Franda_EN.pdf?v=2026-12',
-          file: 'CV_Franda_Teungku_Mandella_EN.pdf',
-          label: 'Download CV (EN)'
-        }
+        cv: { href: 'CV_Franda_EN.pdf?v=2026-12-31', file: 'CV_Franda_Teungku_Mandella_EN.pdf', label: 'Download CV (EN)' }
       }
     };
 
@@ -1416,16 +678,13 @@
     try {
       if (localStorage.getItem('portfolio_lang') === 'en') currentLang = 'en';
     } catch {}
-
     let copyResetTimer = null;
 
     function setLanguage(lang) {
       currentLang = lang === 'en' ? 'en' : 'id';
       const dict = translations[currentLang];
-
       document.documentElement.lang = currentLang;
       document.title = dict.docTitle;
-
       const metaDesc = document.getElementById('metaDesc');
       if (metaDesc) metaDesc.setAttribute('content', dict.metaDesc);
 
@@ -1433,17 +692,14 @@
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
       });
-
       document.querySelectorAll('[data-i18n-html]').forEach((el) => {
         const key = el.getAttribute('data-i18n-html');
         if (dict[key]) el.innerHTML = dict[key];
       });
-
       document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
         const key = el.getAttribute('data-i18n-aria');
         if (dict[key]) el.setAttribute('aria-label', dict[key]);
       });
-
       document.querySelectorAll('.lang-btn').forEach((btn) => {
         const isActive = btn.getAttribute('data-lang') === currentLang;
         btn.classList.toggle('active', isActive);
@@ -1481,12 +737,10 @@
     // Toggle menu navigasi pada layar HP
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
-
     if (menuToggle && navLinks) {
       menuToggle.addEventListener('click', () => {
         navLinks.classList.toggle('active');
       });
-
       navLinks.querySelectorAll('a').forEach((link) => {
         link.addEventListener('click', () => {
           navLinks.classList.remove('active');
@@ -1509,10 +763,8 @@
           document.execCommand('copy');
           document.body.removeChild(temp);
         }
-
         copyEmailBtn.classList.add('copied');
         copyEmailBtn.textContent = translations[currentLang].copiedLabel;
-
         clearTimeout(copyResetTimer);
         copyResetTimer = setTimeout(() => {
           copyEmailBtn.classList.remove('copied');
@@ -1522,23 +774,16 @@
     }
 
     // Animasi muncul halus saat scroll
-    const revealElements = document.querySelectorAll(
-      '.card, .cert-feature-card, .cert-card, .exp-item, .edu-item, .contact-item'
-    );
+    const revealElements = document.querySelectorAll('.card, .cert-feature-card, .cert-card, .exp-item, .edu-item, .contact-item');
     revealElements.forEach((el) => el.classList.add('reveal'));
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
     revealElements.forEach((el) => observer.observe(el));
 
     // Lightbox (klik gambar sertifikat/proyek untuk perbesar)
@@ -1572,13 +817,11 @@
     if (lightboxClose) {
       lightboxClose.addEventListener('click', closeLightbox);
     }
-
     if (lightbox) {
       lightbox.addEventListener('click', (e) => {
         if (e.target === lightbox) closeLightbox();
       });
     }
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeLightbox();
     });
